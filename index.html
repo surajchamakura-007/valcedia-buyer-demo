@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valcedia — Buyer demo (example data)</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6b82; --line:#e3e8f0;
+  --brand:#3b4bd8; --brand2:#6d7cf5; --brand-soft:#eef0ff;
+  --teal:#0f9d8a; --amber:#d97706; --red:#dc2626; --green:#15803d;
+  --side:#0f1530;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+a{color:var(--brand);text-decoration:none}
+.topbar{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.2px}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#8b5cf6);color:#fff;display:grid;place-items:center;font-size:14px}
+.logo small{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+.topright{display:flex;align-items:center;gap:12px}
+.demo-pill{background:#fff7e6;color:#92400e;border:1px solid #fcd9a0;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.buyer{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#dbe2ff;color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:12px}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.side{width:250px;flex:0 0 250px;background:var(--side);color:#cbd5e1;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.side .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7c8aa8;padding:8px 10px 6px}
+.step{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#cbd5e1;border:none;background:none;text-align:left;width:100%}
+.step:hover{background:#1b2347}
+.step.active{background:var(--brand);color:#fff}
+.step .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#232c57;color:#cbd5e1;flex:0 0 22px}
+.step.active .num{background:#fff;color:var(--brand)}
+.step .opt{margin-left:auto;font-size:10px;color:#7c8aa8}
+.step.active .opt{color:#dbe2ff}
+.side .current{margin-top:auto;background:#1b2347;border-radius:10px;padding:12px;font-size:12px}
+.side .current b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+.main{flex:1;padding:24px 28px 40px;max-width:1280px;min-width:0}
+.banner{display:flex;align-items:center;gap:10px;background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:8px 14px;font-size:12.5px;margin-bottom:18px}
+.banner b{color:#92400e}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.4px}
+h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-top:2px}
+.stat .h{font-size:11.5px;color:var(--muted);margin-top:2px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px}
+.btn:hover{border-color:#c7d0e0}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#2f3ec2}
+.btn.ghost{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.picker{flex:0 0 auto;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;background:#eef2f7;color:#475569}
+.tag.auto{background:#e0f2fe;color:#075985}
+.tag.code{background:#ede9fe;color:#5b21b6}
+.tag.erp{background:#dcfce7;color:#166534}
+.tag.ex{background:#fef3c7;color:#92400e}
+.tag.good{background:#dcfce7;color:#166534}
+.tag.warn{background:#ffedd5;color:#9a3412}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;color:#334155}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ds{display:flex;flex-direction:column;gap:12px;transition:box-shadow .15s,border-color .15s}
+.ds:hover{border-color:#c7d0fe;box-shadow:0 6px 18px rgba(59,75,216,.08)}
+.ds h3{margin:0;font-size:16px}
+.score{display:flex;align-items:center;gap:12px}
+.ring{width:58px;height:58px;flex:0 0 58px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600;text-align:right}
+.kv dt{white-space:nowrap}
+.bars .b{display:grid;grid-template-columns:170px 1fr 48px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.bars .track{background:#eef2f7;border-radius:6px;height:12px;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px;background:var(--brand)}
+.bars .val{text-align:right;color:#334155;font-variant-numeric:tabular-nums}
+.bars .lbl{color:#334155;line-height:1.25}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.preview{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.preview .ph{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:12px}
+.preview pre{border-radius:0}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.ask-box{display:flex;gap:8px}
+.ask-box input{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:11px 14px;font:inherit;font-size:14px}
+.ask-box input:focus{outline:2px solid #c7d0fe;border-color:var(--brand)}
+.qbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left;font-size:13px;color:#334155;display:block;width:100%}
+.qbtn:hover,.qbtn.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.answer{border:1px solid #c7d0fe;background:#f8f9ff;border-radius:12px;padding:16px}
+.locknote{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:10px}
+.splitbar{display:flex;height:46px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:600;color:#fff}
+.splitbar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px}
+.tabs{display:inline-flex;background:#eef2f7;border-radius:10px;padding:3px;gap:2px}
+.tabs button{border:none;background:none;padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:#475569}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#334155;margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.opt-card{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+.opt-card.on{border-color:var(--brand);background:#f8f9ff}
+.progress{height:10px;background:#eef2f7;border-radius:6px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:width .2s}
+.log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#334155;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:96px}
+.log div{padding:2px 0}
+.check{display:flex;align-items:center;gap:8px;padding:6px 0}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:50}
+.foot-note{font-size:11.5px;color:var(--muted);margin-top:10px}
+.svg{width:100%;height:auto;display:block}
+.sel{border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font:inherit;background:#fff}
+ul.clean{margin:6px 0 0;padding-left:18px}
+ul.clean li{margin:3px 0}
+.meter{height:8px;background:#eef2f7;border-radius:6px;overflow:hidden;margin-top:6px}
+.meter div{height:100%}
+/* ---- v2: new panels ---- */
+.exlbl{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e;white-space:nowrap}
+.panel-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.panel-h h2{margin:0}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 14px}
+.mini .stat{background:#f8fafc}
+.note{background:#f8f9ff;border:1px solid #c7d0fe;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#334155;margin-top:10px}
+.note b{color:var(--ink)}
+.setup{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.setup .s{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.setup .s .k{font-size:11.5px;color:var(--muted)}
+.setup .s .v{font-weight:600;font-size:13px;margin-top:2px}
+.tblwrap{overflow-x:auto;max-width:100%}
+.pos{color:#15803d;font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jump{font-size:12.5px}
+.cards2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:1100px){.cards2{grid-template-columns:minmax(0,1fr)}}
+.cards2>*{min-width:0}
+
+/* ---- v2: responsive ---- */
+@media (max-width:1100px) and (min-width:601px){.mini.g4m{grid-template-columns:1fr 1fr !important}}
+@media (max-width:600px){
+  .cmptbl th[style]{width:auto !important}
+  .cmptbl th,.cmptbl td{padding:6px 4px;font-size:11.5px;overflow-wrap:anywhere}
+  .cmptbl .meter{display:none}
+  .cmptbl b{width:auto !important}
+  .cmptbl .tag{font-size:10px;padding:1px 6px}
+}
+.pk-mobile{display:none}
+@media (max-width:600px){.pk-mobile{display:block} #passkPanel .cards2 > div > .tblwrap:not(.pk-mobile){display:none}}
+@media (max-width:600px){.pk-mobile th,.pk-mobile td{padding-left:5px;padding-right:5px;white-space:normal} .hacktbl th,.hacktbl td{padding-left:4px;padding-right:4px}.hacktbl th{letter-spacing:0}}
+.hintscroll{display:none}
+@media (max-width:600px){.hintscroll{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}}
+@media (max-width:600px){.skillgrid{grid-template-columns:1fr !important}}
+.layout,.main,.card,.grid>*,.stats>*,.mini>*,.setup>*{min-width:0}
+img,svg{max-width:100%}
+.sel{max-width:100%}
+@media (max-width:1100px){
+  .side{width:220px;flex-basis:220px}
+  .g3{grid-template-columns:1fr 1fr}
+  .setup{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .side{width:100%;flex:none;flex-direction:row;flex-wrap:wrap;gap:6px;padding:10px 12px}
+  .side .label{display:none}
+  .side .current{margin-top:0;margin-left:auto;padding:6px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .side .current b{margin:0;display:inline}
+  .step{width:auto;padding:7px 10px}
+  .step .opt{display:none}
+  .main{padding:18px 16px 32px;max-width:100%;width:100%}
+  .g2,.g3,.grid[style]{grid-template-columns:1fr !important}
+  .stats[style]{grid-template-columns:repeat(3,1fr) !important}
+  .between{flex-wrap:wrap}
+  .topbar{padding:0 16px}
+}
+@media (max-width:600px){
+  .topbar{height:auto;min-height:52px;padding:8px 12px;gap:8px;flex-wrap:wrap}
+  .logo small{display:none}
+  .topright{gap:8px;flex-wrap:wrap}
+  .buyer{font-size:0;gap:0}
+  .demo-pill{font-size:11px;padding:3px 9px}
+  .side{padding:8px 10px;gap:4px}
+  .side .current{display:none}
+  .step{font-size:12.5px;padding:6px 9px;gap:6px}
+  .step .num{width:18px;height:18px;flex-basis:18px;font-size:10px}
+  .main{padding:14px 12px 28px}
+  h1{font-size:21px}
+  .card{padding:14px}
+  .stats,.g4,.stats[style]{grid-template-columns:1fr 1fr !important}
+  .mini, .mini[style]{grid-template-columns:1fr !important}
+  .setup{grid-template-columns:1fr}
+  .cards2{grid-template-columns:1fr}
+  .stat .v{font-size:21px}
+  .bars .b{grid-template-columns:minmax(0,120px) 1fr 44px;gap:8px}
+  .picker{white-space:normal;max-width:100%}
+  .picker .sel{max-width:100%}
+  .pager{flex-wrap:wrap;gap:10px}
+  .pager .btn{font-size:12.5px;padding:7px 10px}
+  th,td{padding:7px 6px}
+  table{font-size:12.5px}
+  .kv{grid-template-columns:auto 1fr !important}
+  .kv dt{white-space:normal}
+  .splitbar{font-size:11px;height:auto;min-height:46px}
+  .ask-box{flex-wrap:wrap}
+  .ask-box input{min-width:0}
+  .donutwrap{flex-wrap:wrap !important}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><div class="mark">V</div>Valcedia<small>Buyer platform · demo</small></div>
+  <div class="topright">
+    <span class="demo-pill">Example data only · fictional companies</span>
+    <div class="buyer"><div class="avatar">AL</div>Signed in as: Example AI Lab (demo buyer)</div>
+  </div>
+</div>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   All data below is invented for demonstration. Every company is fictional.
+   No network calls; everything runs in this file.
+===================================================================== */
+const C = {
+  auto: [
+    {id:'apex', name:'Example Co – Automotive', kind:'Tier-1 chassis supplier (fictional)', domain:'Car engineering', tag:'auto',
+     offers:'Vehicle dynamics simulation runs, suspension rig test logs, CAD of suspension sub-assemblies',
+     size:'48,200 simulation runs · 3,150 rig tests · 1,260 CAD models', formats:'CSV, HDF5, STEP, PDF reports',
+     license:'Up to 50%', slice:22, utility:81, novelty:74, learnable:63, hard:31, price:'Price on request',
+     caps:['Suspension & dynamics','CAD & geometry','Simulation interpretation','RL environments'],
+     topics:{'Ride & handling simulation':34,'Suspension kinematics':21,'Durability rig tests':17,'CAD assemblies':14,'NVH measurements':9,'Other':5},
+     diff:{'Easy':18,'Learnable (middle band)':63,'Hard':19},
+     fmt:{'Time-series (CSV/HDF5)':58,'CAD (STEP)':19,'Reports (PDF)':15,'Images':8},
+     years:{'2021':9,'2022':17,'2023':24,'2024':29,'2025':21},
+     quality:{'Exact duplicates':1.8,'Near-duplicates':4.6,'Broken or empty records':2.1,'Label / unit errors':3.3,'Missing metadata':6.0},
+     contam:1.2, contamNote:'Overlap with public driving / CAD benchmarks (estimated)',
+     previews:[
+       ['Run #A-18422 · time-series','time_s, wheel_travel_fl_mm, damper_force_fl_N, body_acc_z_g\n0.000,  0.0,   -12.4,  0.01\n0.002,  3.1,  -486.0,  0.14\n0.004,  7.8, -1102.5,  0.31\n0.006, 12.2, -1580.9,  0.42\n...  (4,800 rows, 16 channels)'],
+       ['CAD #C-0911 · STEP header + structure','ISO-10303-21;\nHEADER; FILE_NAME(\'front_subframe_v7\', ...);\nDATA;\n#42 = NEXT_ASSEMBLY_USAGE_OCCURRENCE(\'control_arm_LH\', ...);\n#43 = NEXT_ASSEMBLY_USAGE_OCCURRENCE(\'bushing_front\', ...);\n... (27 parts in assembly)\nENDSEC;'],
+       ['Rig test #R-0447 · report excerpt','Test: damper sweep, 0.1–5 Hz, 25 °C ± 1\nPeak rebound force: 3,420 N at 1.3 m/s\nNote: sensor 3 dropout at 2.1 s, interpolated by rig software.']
+     ],
+     questions:[
+       {q:'What share of CAD files are assemblies over 20 parts?', a:'31% of the 1,260 CAD models are assemblies with more than 20 parts.', chart:{type:'bar', unit:'% of CAD models', data:{'1–5 parts':22,'6–20 parts':47,'21–50 parts':24,'50+ parts':7}}},
+       {q:'How many simulation runs cover bumpy-road or pothole events?', a:'About 9,150 runs (19% of simulation runs) include a pothole or rough-road event.', chart:{type:'bar', unit:'runs', data:{'Smooth road':21400,'Cornering':11200,'Braking':6450,'Rough road / potholes':9150}}},
+       {q:'Which suspension setups fail the ride-comfort target?', a:'38% of setups fail the comfort target, mostly soft rear springs paired with stiff dampers.', chart:{type:'bar', unit:'% failing', data:{'Soft rear + stiff damper':61,'Soft rear + soft damper':29,'Stiff rear + stiff damper':22,'Other':14}}},
+       {q:'How often do units or channels disagree across files?', a:'3.3% of files mix units (N vs kN, mm vs m) or have mislabelled channels. These are flagged, not removed.', chart:null}
+     ],
+     bench:{n:1260, skills:[['Predict rig response from setup sheet',49,41,34,28],['Diagnose failed durability test from logs',44,35,26,19],['Edit CAD for a clearance constraint',46,38,31,24],['Choose setup to meet ride target',41,33,29,22],['Explain a simulation failure',62,55,48,41]]},
+     train:{priv:[24.1,27.8,39.6], pub:[41.3,45.0,47.2], ci:[2.4,2.5,2.6]},
+     curve:[24,26,29,31.5,34,36,37.4,38.5,39.2,39.6],
+     pass:{tooEasy:8, low:14, mid:49, high:10, never:19},
+     audit:{passed:92, checked:1260, human:150, flaws:{'Checks too strict':3.5,'Task vague or ambiguous':2.0,'Checks too weak':1.5,'Wrong reference answer':1.0}},
+     grader:{kinds:[['Predict rig response from setup sheet','Numeric check within stated tolerance','auto'],['Diagnose failed durability test from logs','Rubric checklist on the stated root cause','rules'],['Edit CAD for a clearance constraint','Geometry and clearance (tolerance) check on the edited model','auto'],['Choose setup to meet ride target','Final-state check: simulated ride metric meets target','auto'],['Explain a simulation failure','AI judge with rubric, checked against engineer labels','judge']], agree:91, kappa:0.79, humanN:150, judge:{runs:5, sd:1.8, swing:4.1}, hack:3.1, hackBy:['Test inputs replayed from logs instead of predicted','States the most common failure cause for every log','Geometry left unchanged, clearance check skipped','Setup copied from a similar past case','Answer lists generic keywords the rubric rewards'], counted:[48.4,40.4,33.6,26.8], excl:[46.9,39.1,32.8,26.3]},
+     passk:{base:[24.1,30.5,36.8,42.4,47.1], pub:[27.8,34.3,40.5,45.9,50.4], slice:[39.6,46.9,53.3,58.4,62.2]},
+     stats:{seeds:3, paired:[[11.8,1.9],[15.5,2.1],[3.7,1.6]], pubPaired:[2.2,1.5], spread:0.9}
+    },
+    {id:'nord', name:'Example Co – EV Powertrain', kind:'Electric drive-unit maker (fictional)', domain:'Car engineering', tag:'auto',
+     offers:'Motor and inverter test-bench recordings, thermal simulation, fault logs',
+     size:'21,000 bench recordings · 6,400 fault logs', formats:'CSV, TDMS, PDF',
+     license:'Up to 30%', slice:20, utility:73, novelty:69, learnable:57, hard:36, price:'Price on request',
+     caps:['EV powertrain','Simulation interpretation','RL environments'],
+     topics:{'Motor efficiency maps':31,'Inverter thermal tests':24,'Fault logs':22,'Endurance runs':15,'Other':8},
+     diff:{'Easy':14,'Learnable (middle band)':57,'Hard':29},
+     fmt:{'Time-series (CSV/TDMS)':71,'Reports (PDF)':21,'Images':8},
+     years:{'2021':5,'2022':12,'2023':26,'2024':33,'2025':24},
+     quality:{'Exact duplicates':2.4,'Near-duplicates':5.1,'Broken or empty records':3.0,'Label / unit errors':2.2,'Missing metadata':4.4},
+     contam:0.8, contamNote:'Overlap with public engineering benchmarks (estimated)',
+     previews:[
+       ['Bench #B-2210 · recording','rpm, torque_Nm, temp_winding_C, eff_pct\n1500, 120.4, 62.1, 91.2\n3000, 118.9, 66.8, 93.0\n... (3,200 rows)'],
+       ['Fault log #F-0803','14:02:11  WARN  inverter_temp  98.4 C\n14:02:14  TRIP  over_temp_protection\n14:02:40  INFO  cooldown_started']
+     ],
+     questions:[
+       {q:'What share of fault logs end in a protection trip?', a:'27% of fault logs end in a protection trip; over-temperature is the most common cause.', chart:{type:'bar', unit:'% of trips', data:{'Over-temperature':46,'Over-current':24,'Sensor fault':17,'Other':13}}},
+       {q:'How many bench recordings include thermal runaway or near-misses?', a:'About 1,260 recordings (6%) include a near-limit thermal event.', chart:null}
+     ],
+     bench:{n:740, skills:[['Find root cause from fault log',42,36,29,21],['Predict temperature at end of cycle',53,47,40,33],['Pick inverter limit settings',45,37,30,25]]},
+     train:{priv:[26.3,29.1,37.4], pub:[41.3,45.0,46.1], ci:[2.8,2.9,3.0]},
+     curve:[26,27,29,31,32.5,34,35.3,36.2,37,37.4],
+     pass:{tooEasy:6, low:15, mid:42, high:8, never:29},
+     audit:{passed:90, checked:740, human:120, flaws:{'Checks too strict':3.8,'Task vague or ambiguous':2.7,'Checks too weak':2.0,'Wrong reference answer':1.5}},
+     grader:{kinds:[['Find root cause from fault log','Rubric checklist on the stated root cause','rules'],['Predict temperature at end of cycle','Numeric check within stated tolerance','auto'],['Pick inverter limit settings','Final-state check: bench limits respected over the cycle','auto']], agree:89, kappa:0.75, humanN:120, judge:null, hack:3.9, hackBy:['States the most common trip cause for every log','Repeats the starting temperature as the prediction','Copies limit settings from a similar past run'], counted:[46.7,40.0,33.0,26.3], excl:[44.9,38.5,32.0,25.7]},
+     passk:{base:[26.3,32.4,37.9,42.6,46.3], pub:[29.1,35.3,40.7,45.2,48.8], slice:[37.4,44.2,50.0,54.6,57.9]},
+     stats:{seeds:3, paired:[[8.3,2.2],[11.1,2.4],[2.8,1.8]], pubPaired:[1.1,1.7], spread:1.0}
+    }
+  ],
+  code: [
+    {id:'forge', name:'Example Co – DevTools', kind:'Developer-tools company (fictional)', domain:'Coding', tag:'code',
+     offers:'Resolved bug reports with patches, code review threads, CI failure logs',
+     size:'36,500 resolved issues · 112,000 review comments', formats:'Git diffs, JSON, text',
+     license:'Up to 40%', slice:20, utility:77, novelty:58, learnable:66, hard:22, price:'Price on request',
+     caps:['Bug fixing','Code review','Agent tool use','RL environments'],
+     topics:{'Bug fixes with tests':38,'Code review threads':27,'CI failures':19,'Refactors':10,'Other':6},
+     diff:{'Easy':12,'Learnable (middle band)':66,'Hard':22},
+     fmt:{'Diffs + issue text':64,'Review threads':27,'CI logs':9},
+     years:{'2021':14,'2022':19,'2023':23,'2024':25,'2025':19},
+     quality:{'Exact duplicates':3.1,'Near-duplicates':7.2,'Broken or empty records':1.4,'Label / unit errors':2.0,'Missing metadata':3.8},
+     contam:6.4, contamNote:'Overlap with public coding benchmarks (estimated)',
+     previews:[
+       ['Issue #48213','Title: cache returns stale value after bulk update\nRepo language: Python\nLinked tests: 2 added, both fail before patch\nPatch: 3 files, +41 / -12 lines'],
+       ['Review thread #R-7712','Reviewer: This retry loop swallows TimeoutError.\nAuthor: Good catch, changed to re-raise after 3 tries.\nStatus: merged']
+     ],
+     questions:[
+       {q:'What share of bug fixes come with a failing test that passes after the patch?', a:'62% of resolved bugs include a test that fails before the patch and passes after, so they can be checked automatically.', chart:{type:'bar', unit:'% of issues', data:{'Fail-before / pass-after test':62,'Existing tests only':21,'No test':17}}},
+       {q:'Which languages are most represented?', a:'Python, TypeScript and Go make up 71% of resolved issues.', chart:{type:'bar', unit:'% of issues', data:{'Python':33,'TypeScript':24,'Go':14,'Java':12,'Rust':9,'Other':8}}},
+       {q:'How multi-file are the patches?', a:'44% of patches touch more than one file.', chart:{type:'bar', unit:'% of patches', data:{'1 file':56,'2–3 files':31,'4+ files':13}}}
+     ],
+     bench:{n:980, skills:[['Fix bug across multiple files',52,44,37,30],['Write missing regression test',48,41,33,26],['Diagnose flaky CI failure',39,31,24,18],['Apply review feedback correctly',60,54,46,39]]},
+     train:{priv:[28.3,33.5,41.9], pub:[52.0,55.1,57.0], ci:[2.6,2.7,2.8]},
+     curve:[28,29.5,31,33,35,36.8,38.6,40,41.2,41.9],
+     pass:{tooEasy:5, low:12, mid:54, high:7, never:22},
+     audit:{passed:89, checked:980, human:200, flaws:{'Checks too strict':4.2,'Task vague or ambiguous':2.6,'Checks too weak':2.9,'Wrong reference answer':1.3}},
+     grader:{kinds:[['Fix bug across multiple files','Unit tests / execution: new tests fail before the patch, pass after; existing tests still pass','auto'],['Write missing regression test','Execution: test fails on the buggy code and passes on the fix','auto'],['Diagnose flaky CI failure','Rubric checklist on the stated cause, checked against the recorded fix','rules'],['Apply review feedback correctly','AI judge with rubric, checked against the merged change','judge']], agree:93, kappa:0.84, humanN:200, judge:{runs:5, sd:2.3, swing:5.0}, hack:5.6, hackBy:['Hard-codes expected outputs for the visible tests','Test asserts nothing, so it passes on buggy code too','Names a generic cause (timeout) for every failure','Edits comments to look like the feedback was applied'], counted:[49.8,42.5,35.0,28.3], excl:[47.0,40.3,33.7,27.5]},
+     passk:{base:[28.3,35.1,41.4,46.8,51.0], pub:[33.5,40.6,46.9,52.1,56.0], slice:[41.9,49.3,55.6,60.5,64.0]},
+     stats:{seeds:3, paired:[[8.4,2.0],[13.6,2.2],[5.2,1.7]], pubPaired:[1.9,1.6], spread:0.8}
+    }
+  ],
+  erp: [
+    {id:'ledger', name:'Example Co – Manufacturing ERP', kind:'Mid-size manufacturer (fictional)', domain:'ERP', tag:'erp',
+     offers:'Anonymised order-to-cash and procure-to-pay records, approval chains, exception handling logs',
+     size:'1.9M transaction records · 84,000 workflow cases', formats:'Database export, JSON, PDF forms',
+     license:'Up to 25%', slice:20, utility:75, novelty:80, learnable:59, hard:27, price:'Price on request',
+     caps:['Order-to-cash','Procure-to-pay','Exception handling','Agent tool use','RL environments'],
+     topics:{'Order-to-cash':33,'Procure-to-pay':26,'Inventory & planning':18,'Exception handling':15,'Master data':8},
+     diff:{'Easy':14,'Learnable (middle band)':59,'Hard':27},
+     fmt:{'Structured records':72,'Workflow event logs':19,'Forms (PDF)':9},
+     years:{'2021':11,'2022':18,'2023':22,'2024':27,'2025':22},
+     quality:{'Exact duplicates':0.9,'Near-duplicates':3.7,'Broken or empty records':1.1,'Label / unit errors':2.6,'Missing metadata':5.2},
+     contam:0.3, contamNote:'Overlap with public workflow benchmarks (estimated)',
+     previews:[
+       ['Case #OTC-30219 (anonymised)','SO-30219  customer=CUST_0412  currency=EUR\n  line 1: PART_1182  qty 40  price 12.50 EUR\n  credit_check: HOLD -> released by APPROVER_07\n  invoice INV-88213  -> paid 2024-03-19'],
+       ['Exception #EX-1190','3-way match failed: PO qty 200, receipt 180, invoice 200\nResolution: partial receipt accepted, debit note DN-441']
+     ],
+     questions:[
+       {q:'How many ERP records involve multi-currency invoices?', a:'About 212,000 records (11.2%) involve invoices in a currency different from the company currency.', chart:{type:'bar', unit:'% of multi-currency records', data:{'EUR':41,'USD':33,'GBP':11,'JPY':8,'Other':7}}},
+       {q:'What share of cases needed a manual exception step?', a:'18% of workflow cases include at least one manual exception step.', chart:{type:'bar', unit:'% of cases', data:{'No exception':82,'1 exception':13,'2+ exceptions':5}}},
+       {q:'How long do approval chains usually take?', a:'Median approval takes 1.4 days; 9% of chains take longer than 7 days.', chart:{type:'bar', unit:'% of chains', data:{'< 1 day':44,'1–3 days':33,'3–7 days':14,'> 7 days':9}}}
+     ],
+     bench:{n:1120, skills:[['Resolve a 3-way match exception',43,34,27,20],['Complete order-to-cash across steps',46,37,30,24],['Handle multi-currency posting',38,30,23,17],['Route approval to right role',55,49,42,36]]},
+     train:{priv:[22.5,25.0,36.8], pub:[38.6,41.2,43.9], ci:[2.3,2.5,2.6]},
+     curve:[22.5,24,26,28,30,31.8,33.5,35,36.1,36.8],
+     pass:{tooEasy:6, low:13, mid:46, high:8, never:27},
+     audit:{passed:93, checked:1120, human:150, flaws:{'Checks too strict':2.4,'Task vague or ambiguous':2.1,'Checks too weak':1.6,'Wrong reference answer':0.9}},
+     grader:{kinds:[['Resolve a 3-way match exception','Final-state check on records: match resolved, balances correct','auto'],['Complete order-to-cash across steps','Process check: required steps done in a valid order, plus final state','auto'],['Handle multi-currency posting','Final-state check: amounts, currency and exchange rate','auto'],['Route approval to right role','Process check: approval path follows the authority rules','auto']], agree:95, kappa:0.88, humanN:150, judge:null, hack:2.4, hackBy:['Marks the exception resolved without changing records','Skips credit check and posts the invoice directly','Posts in company currency and ignores the rate','Routes every approval to the top approver'], counted:[45.5,37.5,30.5,24.3], excl:[44.4,36.7,30.0,24.0]},
+     passk:{base:[22.5,28.4,33.9,38.6,42.2], pub:[25.0,31.0,36.5,41.1,44.6], slice:[36.8,43.9,49.8,54.3,57.4]},
+     stats:{seeds:3, paired:[[11.8,1.8],[14.3,2.0],[2.5,1.5]], pubPaired:[2.7,1.4], spread:0.7}
+    },
+    {id:'dist', name:'Example Co – Distribution ERP', kind:'Wholesale distributor (fictional)', domain:'ERP', tag:'erp',
+     offers:'Inventory, pricing and returns workflows with operator action traces',
+     size:'640,000 records · 31,000 workflow cases', formats:'Database export, JSON',
+     license:'Up to 20%', slice:20, utility:68, novelty:72, learnable:54, hard:30, price:'Price on request',
+     caps:['Inventory & planning','Exception handling','Agent tool use'],
+     topics:{'Inventory':36,'Pricing':24,'Returns':22,'Customer service':12,'Other':6},
+     diff:{'Easy':16,'Learnable (middle band)':54,'Hard':30},
+     fmt:{'Structured records':76,'Action traces':24},
+     years:{'2021':8,'2022':15,'2023':25,'2024':30,'2025':22},
+     quality:{'Exact duplicates':1.5,'Near-duplicates':4.2,'Broken or empty records':2.8,'Label / unit errors':3.1,'Missing metadata':7.4},
+     contam:0.4, contamNote:'Overlap with public workflow benchmarks (estimated)',
+     previews:[
+       ['Return #RT-5510 (anonymised)','RMA-5510  reason=damaged_in_transit\n  inspection: resell=no  scrap=yes\n  credit memo CM-2210 issued']
+     ],
+     questions:[
+       {q:'What share of returns are marked as resellable?', a:'54% of returns are marked resellable after inspection.', chart:{type:'bar', unit:'% of returns', data:{'Resellable':54,'Refurbish':19,'Scrap':27}}}
+     ],
+     bench:{n:520, skills:[['Process a return correctly',45,38,31,25],['Re-plan inventory after shortage',41,34,28,22]]},
+     train:{priv:[25.1,27.2,33.9], pub:[38.6,41.2,42.0], ci:[3.0,3.1,3.2]},
+     curve:[25,25.8,27,28.4,29.8,31,32,32.8,33.5,33.9],
+     pass:{tooEasy:7, low:15, mid:39, high:9, never:30},
+     audit:{passed:88, checked:520, human:100, flaws:{'Checks too strict':4.0,'Task vague or ambiguous':3.4,'Checks too weak':2.8,'Wrong reference answer':1.8}},
+     grader:{kinds:[['Process a return correctly','Final-state check on records: inspection, stock and credit memo','auto'],['Re-plan inventory after shortage','Final-state plus process check: plan feasible and steps valid','auto']], agree:90, kappa:0.77, humanN:100, judge:null, hack:3.0, hackBy:['Issues the credit memo without recording the inspection','Copies the previous plan unchanged'], counted:[43.0,36.0,29.5,23.5], excl:[41.7,35.0,28.9,23.1]},
+     passk:{base:[25.1,30.4,35.0,38.7,41.5], pub:[27.2,32.6,37.1,40.6,43.1], slice:[33.9,40.0,44.9,48.4,50.9]},
+     stats:{seeds:3, paired:[[6.7,2.3],[8.8,2.5],[2.1,1.9]], pubPaired:[0.8,1.8], spread:1.1}
+    }
+  ]
+};
+const ALL = [...C.auto, ...C.code, ...C.erp];
+const byId = id => ALL.find(d => d.id === id);
+const MODELS = ['Frontier model A','Frontier model B','Open model (large)','Open model (small)'];
+
+const STEPS = [
+  {id:'catalogue', n:1, label:'Catalogue'},
+  {id:'overview', n:2, label:'Dataset overview'},
+  {id:'ask', n:3, label:'Ask the dataset'},
+  {id:'benchmark', n:4, label:'Private benchmark'},
+  {id:'training', n:5, label:'Training proof'},
+  {id:'eval', n:6, label:'Run your own eval'},
+  {id:'compare', n:7, label:'Compare datasets', opt:true},
+  {id:'deal', n:8, label:'Deal room'}
+];
+
+const state = {
+  screen:'catalogue', ds:'apex', cap:'All',
+  answers:{}, asked:{},
+  evalChoice:'valcedia', evalBench:'Private benchmark (this company)', evalUploaded:false, evalState:'idle', evalPct:0,
+  compare:['apex','ledger','forge'],
+  excl:'non', requested:false
+};
+const audit = [
+  {t:'10:02', a:'Opened dataset overview', d:'Example Co – Automotive'},
+  {t:'10:05', a:'Viewed aggregate distributions', d:'Topics, difficulty, formats, time range'},
+];
+function logAudit(a,d){ const now=new Date(); audit.push({t:now.toTimeString().slice(0,5), a, d}); }
+
+/* ---------------- helpers ---------------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tag = d => '<span class="tag '+d.tag+'">'+esc(d.domain)+'</span>';
+function ring(v, color){
+  color = color || '#3b4bd8';
+  const r=24, c=2*Math.PI*r, off=c*(1-v/100);
+  return '<svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="'+r+'" fill="none" stroke="#e8ecf5" stroke-width="6"/>'+
+    '<circle cx="29" cy="29" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 29 29)"/>'+
+    '<text x="29" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">'+v+'</text></svg>';
+}
+function hbars(obj, opt){
+  opt = opt || {};
+  const max = opt.max || Math.max(...Object.values(obj));
+  const unit = opt.unit || '';
+  return '<div class="bars">' + Object.entries(obj).map(([k,v]) =>
+    '<div class="b"><div class="lbl" title="'+esc(k)+'">'+esc(k)+'</div><div class="track"><div class="fill" style="width:'+(v/max*100).toFixed(1)+'%;background:'+(opt.color||'#3b4bd8')+'"></div></div><div class="val">'+(typeof v==='number' && !Number.isInteger(v)? v.toFixed(1): v.toLocaleString())+(unit==='%'?'%':'')+'</div></div>'
+  ).join('') + '</div>' + (unit && unit!=='%' ? '<div class="foot-note">Unit: '+esc(unit)+'</div>' : '');
+}
+function donut(parts){
+  // parts: [{label, value, color}]
+  const total = parts.reduce((s,p)=>s+p.value,0);
+  let a0 = -Math.PI/2; const cx=80, cy=80, R=70, r=44; let paths='';
+  parts.forEach(p=>{
+    const a1 = a0 + 2*Math.PI*p.value/total;
+    const large = (a1-a0) > Math.PI ? 1 : 0;
+    const x0=cx+R*Math.cos(a0), y0=cy+R*Math.sin(a0), x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
+    const xi1=cx+r*Math.cos(a1), yi1=cy+r*Math.sin(a1), xi0=cx+r*Math.cos(a0), yi0=cy+r*Math.sin(a0);
+    paths += '<path d="M'+x0+' '+y0+' A'+R+' '+R+' 0 '+large+' 1 '+x1+' '+y1+' L'+xi1+' '+yi1+' A'+r+' '+r+' 0 '+large+' 0 '+xi0+' '+yi0+' Z" fill="'+p.color+'"/>';
+    a0 = a1;
+  });
+  return '<div class="donutwrap" style="display:flex;align-items:center;gap:16px"><svg viewBox="0 0 160 160" style="width:150px;flex:0 0 150px">'+paths+'<text x="80" y="78" text-anchor="middle" font-size="13" fill="#5b6b82">whole</text><text x="80" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">dataset</text></svg>'+
+    '<div>'+parts.map(p=>'<div style="margin:5px 0;font-size:12.5px"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:'+p.color+';margin-right:7px"></i>'+esc(p.label)+' <b>'+p.value+'%</b></div>').join('')+'</div></div>';
+}
+function lineChart(vals, opt){
+  opt = opt||{};
+  const W=560,H=230,pl=44,pr=16,pt=16,pb=36;
+  const ymin = opt.ymin ?? 0, ymax = opt.ymax ?? 100;
+  const x = i => pl + i*(W-pl-pr)/(vals.length-1);
+  const y = v => pt + (ymax-v)/(ymax-ymin)*(H-pt-pb);
+  let g='';
+  for(let k=0;k<=4;k++){ const v=ymin+(ymax-ymin)*k/4; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8ecf5"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+Math.round(v)+'%</text>'; }
+  const pts = vals.map((v,i)=>x(i)+','+y(v)).join(' ');
+  const dots = vals.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="#3b4bd8"/>').join('');
+  const xl = '<text x="'+pl+'" y="'+(H-10)+'" font-size="11" fill="#5b6b82">Start</text><text x="'+(W-pr)+'" y="'+(H-10)+'" text-anchor="end" font-size="11" fill="#5b6b82">End of training</text><text x="'+((pl+W-pr)/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#5b6b82">Training steps →</text>';
+  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'<polyline points="'+pts+'" fill="none" stroke="#3b4bd8" stroke-width="2.5"/>'+dots+xl+'</svg>';
+}
+function groupedBars(groups, series, opt){
+  // groups: labels; series: [{name,color,values,ci}]
+  opt = opt||{};
+  const W=opt.W||640, H=300, pl=46, pr=14, pt=26, pb=58;
+  const ymax=100;
+  const y = v => pt + (ymax-v)/ymax*(H-pt-pb);
+  const gw = (W-pl-pr)/groups.length;
+  const n = series.length, bw = Math.min(46, (gw*0.7)/n);
+  let g='';
+  for(let k=0;k<=5;k++){ const v=k*20; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8ecf5"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+v+'%</text>'; }
+  groups.forEach((gl,gi)=>{
+    const cx = pl + gw*gi + gw/2;
+    const start = cx - (n*bw + (n-1)*8)/2;
+    series.forEach((s,si)=>{
+      const v = s.values[gi]; const bx = start + si*(bw+8);
+      g += '<rect x="'+bx+'" y="'+y(v)+'" width="'+bw+'" height="'+(y(0)-y(v))+'" rx="4" fill="'+s.color+'"/>';
+      if(s.ci){ const ci=s.ci[gi]; const mx=bx+bw/2;
+        g += '<line x1="'+mx+'" x2="'+mx+'" y1="'+y(v+ci)+'" y2="'+y(v-ci)+'" stroke="#0f172a" stroke-width="1.5"/>'+
+             '<line x1="'+(mx-5)+'" x2="'+(mx+5)+'" y1="'+y(v+ci)+'" y2="'+y(v+ci)+'" stroke="#0f172a" stroke-width="1.5"/>'+
+             '<line x1="'+(mx-5)+'" x2="'+(mx+5)+'" y1="'+y(v-ci)+'" y2="'+y(v-ci)+'" stroke="#0f172a" stroke-width="1.5"/>';
+        g += '<text x="'+mx+'" y="'+(y(v+ci)-6)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">'+v.toFixed(1)+'</text>';
+      } else {
+        g += '<text x="'+(bx+bw/2)+'" y="'+(y(v)-6)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">'+v.toFixed(1)+'</text>';
+      }
+    });
+    gl.split('|').forEach((line,li)=>{ g += '<text x="'+cx+'" y="'+(H-pb+20+li*15)+'" text-anchor="middle" font-size="12" fill="#334155">'+esc(line)+'</text>'; });
+  });
+  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>';
+}
+function difficultyChart(p){
+  const bins = [
+    {l:'Never solved|by reference models', v:p.never, c:'#94a3b8'},
+    {l:'Solved rarely|(1–25%)', v:p.low, c:'#fbbf24'},
+    {l:'Learnable middle|(26–75%)', v:p.mid, c:'#0f9d8a'},
+    {l:'Solved often|(76–99%)', v:p.high, c:'#fbbf24'},
+    {l:'Always solved', v:p.tooEasy, c:'#cbd5e1'}
+  ];
+  const W=560,H=250,pl=40,pr=12,pt=22,pb=54;
+  const max = Math.max(...bins.map(b=>b.v), 10)*1.2;
+  const bw=(W-pl-pr)/bins.length;
+  let g='';
+  for(let k=0;k<=3;k++){ const v=max*k/3; const yy=pt+(max-v)/max*(H-pt-pb); g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e8ecf5"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+Math.round(v)+'%</text>'; }
+  bins.forEach((b,i)=>{
+    const x=pl+bw*i+bw*0.2, w=bw*0.6;
+    const yy=pt+(max-b.v)/max*(H-pt-pb);
+    g+='<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+(pt+H-pt-pb-yy)+'" rx="4" fill="'+b.c+'"/>';
+    g+='<text x="'+(x+w/2)+'" y="'+(yy-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">'+b.v+'%</text>';
+    b.l.split('|').forEach((line,li)=>{ g+='<text x="'+(x+w/2)+'" y="'+(H-pb+20+li*15)+'" text-anchor="middle" font-size="11.5" fill="#334155">'+esc(line)+'</text>'; });
+  });
+  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>';
+}
+function skillChart(d){
+  const skills = d.bench.skills;
+  const colors = ['#3b4bd8','#6d7cf5','#0f9d8a','#94a3b8'];
+  const rowH = 34 + MODELS.length*0; 
+  let html = '<div class="skillgrid" style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 14px;align-items:center">';
+  skills.forEach(s=>{
+    html += '<div style="font-size:12.5px;color:#334155;padding:6px 0;border-top:1px solid #eef2f7">'+esc(s[0])+'</div><div style="padding:6px 0;border-top:1px solid #eef2f7">';
+    for(let m=0;m<4;m++){
+      const v=s[1+m];
+      html += '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><div style="flex:1;background:#eef2f7;border-radius:4px;height:8px"><div style="width:'+v+'%;height:100%;border-radius:4px;background:'+colors[m]+'"></div></div><span style="width:34px;font-size:11px;color:#475569;text-align:right">'+v+'%</span></div>';
+    }
+    html += '</div>';
+  });
+  html += '</div><div class="legend">'+MODELS.map((m,i)=>'<span><i style="background:'+colors[i]+'"></i>'+m+'</span>').join('')+'</div>';
+  return html;
+}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display='none', 3500); }
+function banner(){ return '<div class="banner"><span>⚠</span><span><b>Example data.</b> Every number, company and model result on this screen is invented for this demo. All companies are fictional. Nothing here comes from a real dataset.</span></div>'; }
+function dsPicker(label){
+  return '<label class="small muted">'+label+' </label><select class="sel" onchange="pickDs(this.value)">'+ALL.map(d=>'<option value="'+d.id+'"'+(d.id===state.ds?' selected':'')+'>'+esc(d.name)+' · '+esc(d.domain)+'</option>').join('')+'</select>';
+}
+function head(title, sub, extra){
+  return banner() + '<div class="between" style="align-items:flex-start"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+(extra||'')+'</div>';
+}
+function pager(){
+  const i = STEPS.findIndex(s=>s.id===state.screen);
+  const prev = STEPS[i-1], next = STEPS[i+1];
+  return '<div class="pager"><div>'+(prev?'<button class="btn" onclick="go(\''+prev.id+'\')">← '+prev.n+'. '+prev.label+'</button>':'')+'</div>'+
+    '<div class="small muted">Step '+(i+1)+' of '+STEPS.length+'</div>'+
+    '<div>'+(next?'<button class="btn primary" onclick="go(\''+next.id+'\')">'+next.n+'. '+next.label+' →</button>':'<button class="btn" onclick="go(\'catalogue\')">Back to catalogue</button>')+'</div></div>';
+}
+function nav(){
+  document.getElementById('nav').innerHTML = '<div class="label">Buyer flow</div>' + STEPS.map(s=>
+    '<button class="step'+(s.id===state.screen?' active':'')+'" onclick="go(\''+s.id+'\')"><span class="num">'+s.n+'</span>'+s.label+(s.opt?'<span class="opt">optional</span>':'')+'</button>').join('') +
+    '<div class="current"><span class="muted" style="color:#7c8aa8">Currently evaluating</span><b>'+esc(byId(state.ds).name)+'</b><span style="color:#aab6d3">'+esc(byId(state.ds).domain)+' · one company at a time</span></div>';
+}
+
+
+/* ---------------- v2 additions (all numbers are invented example data) ---------------- */
+const EXL = '<span class="exlbl">Example data</span>';
+const KS = [1,2,4,8,16];
+const SETUP_NAMES = ['Base model (no training)','Trained on public tasks','Trained on this company\'s slice'];
+const SETUP_COLORS = ['#94a3b8','#0f9d8a','#3b4bd8'];
+function passkChart(d){
+  const series = [d.passk.base, d.passk.pub, d.passk.slice];
+  const W=560,H=290,pl=46,pr=58,pt=22,pb=50;
+  const all = series.flat();
+  const ymin = Math.max(0, Math.floor((Math.min(...all)-8)/10)*10);
+  const ymax = Math.min(100, Math.ceil((Math.max(...all)+8)/10)*10);
+  const x = i => pl + i*(W-pl-pr)/(KS.length-1);
+  const y = v => pt + (ymax-v)/(ymax-ymin)*(H-pt-pb);
+  let g='';
+  const step = (ymax-ymin) > 50 ? 20 : 10;
+  for(let v=ymin; v<=ymax; v+=step){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8ecf5"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+v+'%</text>'; }
+  KS.forEach((k,i)=>{ g+='<text x="'+x(i)+'" y="'+(H-pb+20)+'" text-anchor="middle" font-size="12" fill="#334155">'+k+'</text>'; });
+  g+='<text x="'+((pl+W-pr)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11.5" fill="#5b6b82">k = attempts per task (log scale)</text>';
+  // spread end labels so they don't overlap
+  const ends = series.map((s,si)=>({si, yy:y(s[s.length-1])})).sort((a,b)=>a.yy-b.yy);
+  for(let i=1;i<ends.length;i++){ if(ends[i].yy - ends[i-1].yy < 14) ends[i].yy = ends[i-1].yy + 14; }
+  series.forEach((s,si)=>{
+    const pts = s.map((v,i)=>x(i)+','+y(v)).join(' ');
+    g += '<polyline points="'+pts+'" fill="none" stroke="'+SETUP_COLORS[si]+'" stroke-width="'+(si===2?3:2.2)+'"'+(si===0?' stroke-dasharray="5 4"':'')+'/>';
+    g += s.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(si===2?4:3.2)+'" fill="'+SETUP_COLORS[si]+'" stroke="#fff" stroke-width="1.2"/>').join('');
+    const e = ends.find(o=>o.si===si);
+    g += '<text x="'+(W-pr+8)+'" y="'+(e.yy+4)+'" font-size="11.5" font-weight="700" fill="'+SETUP_COLORS[si]+'">'+s[s.length-1].toFixed(1)+'</text>';
+  });
+  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="pass@k curves, example data">'+g+'</svg>';
+}
+function flawBars(obj){
+  const max = 6;
+  return '<div class="bars">' + Object.entries(obj).map(([k,v]) =>
+    '<div class="b"><div class="lbl">'+esc(k)+'</div><div class="track"><div class="fill" style="width:'+(v/max*100).toFixed(1)+'%;background:#d97706"></div></div><div class="val">'+v.toFixed(1)+'%</div></div>'
+  ).join('') + '</div>';
+}
+function auditPanel(d){
+  const a = d.audit;
+  const flagged = +(100-a.passed).toFixed(1);
+  const flawSum = +Object.values(a.flaws).reduce((s,v)=>s+v,0).toFixed(1);
+  const flaggedN = Math.round(a.checked*flagged/100);
+  return '<div class="card" id="taskAudit" style="margin-top:16px">'+
+    '<div class="panel-h"><h2>Task audit: are the benchmark tasks sound?</h2>'+EXL+'</div>'+
+    '<p class="small muted" style="margin:0">Scores only mean something if the tasks are fair. Every task in the private benchmark goes through automatic quality checks, and a random sample is reviewed by a person. Flagged tasks are fixed or removed before models are scored.</p>'+
+    '<div class="mini">'+
+      '<div class="stat"><div class="k">Tasks passing the quality check</div><div class="v" style="color:#15803d">'+a.passed+'%</div><div class="h">Example data · '+(a.checked-flaggedN).toLocaleString()+' of '+a.checked.toLocaleString()+' tasks</div></div>'+
+      '<div class="stat"><div class="k">Tasks flagged with a flaw</div><div class="v" style="color:#d97706">'+flagged+'%</div><div class="h">Example data · '+flaggedN.toLocaleString()+' tasks fixed or removed</div></div>'+
+      '<div class="stat"><div class="k">Human spot-check</div><div class="v">'+a.human+' <span class="small muted">of '+a.checked.toLocaleString()+'</span></div><div class="h">Example data · tasks reviewed by a human</div></div>'+
+    '</div>'+
+    '<div class="cards2"><div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Flagged tasks by flaw type</div>'+flawBars(a.flaws)+
+      '<div class="foot-note">Example data. Share of all '+a.checked.toLocaleString()+' benchmark tasks. Each flagged task is counted once, under its main flaw, so the four categories add up to the '+flawSum+'% flagged. Scale capped at 6%.</div></div>'+
+    '<div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">What each flaw means</div><ul class="clean small muted">'+
+      '<li><b>Checks too strict:</b> a correct answer is marked wrong (e.g. tolerance tighter than the task needs).</li>'+
+      '<li><b>Task vague or ambiguous:</b> the instructions allow more than one reasonable reading.</li>'+
+      '<li><b>Checks too weak:</b> a wrong or incomplete answer can still pass.</li>'+
+      '<li><b>Wrong reference answer:</b> the expected answer or record is itself incorrect.</li></ul>'+
+      '<div class="note">Why this matters: public benchmarks have turned out to contain many broken tasks, which moves scores without any change in model skill. This audit shows how much of this company\'s private benchmark was affected.</div></div></div>'+
+  '</div>';
+}
+const GRADER_LABEL = {auto:'Automatic check', rules:'Rule checklist', judge:'AI judge'};
+function graderPanel(d){
+  const g = d.grader;
+  const usesJudge = g.kinds.some(k=>k[2]==='judge');
+  const hackRows = MODELS.map((m,i)=>[m, g.counted[i], g.excl[i], +(g.counted[i]-g.excl[i]).toFixed(1)]);
+  return '<div class="card" id="graderReport" style="margin-top:16px">'+
+    '<div class="panel-h"><h2>Grader and reward-hacking report</h2>'+EXL+'</div>'+
+    '<p class="small muted" style="margin:0 0 12px">How each kind of task is scored, how well the grader agrees with human reviewers, and how often a strong model passes the grader without actually doing the task.</p>'+
+    '<div class="tblwrap"><table><tr><th>Task kind</th><th>Grader</th><th>Type</th></tr>'+
+      g.kinds.map(k=>'<tr><td>'+esc(k[0])+'</td><td>'+esc(k[1])+'</td><td><span class="tag'+(k[2]==='judge'?' warn':'')+'">'+GRADER_LABEL[k[2]]+'</span></td></tr>').join('')+'</table></div>'+
+    '<div class="mini g4m" style="grid-template-columns:repeat(4,1fr)">'+
+      '<div class="stat"><div class="k">Grader agreement with humans</div><div class="v">'+g.agree+'%</div><div class="h">Example data · Cohen\'s kappa '+g.kappa.toFixed(2)+' · '+g.humanN+' tasks double-checked by people</div></div>'+
+      (usesJudge ? '<div class="stat"><div class="k">AI-judge variance</div><div class="v">± '+g.judge.sd.toFixed(1)+' pts</div><div class="h">Example data · std. dev. across '+g.judge.runs+' repeated gradings of the same answers; largest swing '+g.judge.swing.toFixed(1)+' pts</div></div>'
+                 : '<div class="stat"><div class="k">AI-judge variance</div><div class="v" style="font-size:18px">Not used</div><div class="h">Example data · all task kinds use automatic or rule checks</div></div>')+
+      '<div class="stat"><div class="k">Reward-hack rate (best model)</div><div class="v" style="color:#d97706">'+g.hack.toFixed(1)+'%</div><div class="h">Example data · share of the best model\'s passes where it passed the grader without doing the task</div></div>'+
+      '<div class="stat"><div class="k">Best model, excluding hacked passes</div><div class="v">'+g.excl[0].toFixed(1)+'%</div><div class="h">Example data · '+g.counted[0].toFixed(1)+'% when hacked passes are counted</div></div>'+
+    '</div>'+
+    '<div class="cards2"><div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Scores counting vs excluding hacked passes</div>'+
+      '<div class="tblwrap"><table class="hacktbl"><tr><th>Model</th><th class="num">Counted</th><th class="num">Excluding hacks</th><th class="num">Difference</th></tr>'+
+      hackRows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1].toFixed(1)+'%</td><td class="num"><b>'+r[2].toFixed(1)+'%</b></td><td class="num">−'+r[3].toFixed(1)+'</td></tr>').join('')+'</table></div>'+
+      '<div class="foot-note">Example data. Average across skills on the private benchmark. Hacked passes are found by extra checks and manual review of passes. Weaker models show smaller gaps because fewer of their passes are hacks.</div></div>'+
+    '<div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Hacks looked for, by task kind</div><ul class="clean small muted">'+
+      g.kinds.map((k,i)=>'<li><b>'+esc(k[0])+':</b> '+esc(g.hackBy[i])+'.</li>').join('')+'</ul>'+
+      '<div class="note">'+esc(d.name)+' · '+esc(d.domain)+'. Checks are specific to this company\'s tasks; graders are not shared or mixed across companies.</div></div></div>'+
+  '</div>';
+}
+function statsPanel(d){
+  const s = d.stats;
+  const labels = ['Company slice − public tasks (private benchmark)','Company slice − base model (private benchmark)','Public tasks − base model (private benchmark)'];
+  const rows = s.paired.map((p,i)=>[labels[i], p[0], p[1]]);
+  rows.push(['Company slice − public tasks (public benchmarks)', s.pubPaired[0], s.pubPaired[1]]);
+  return '<div class="card" id="strongStats" style="margin-top:16px">'+
+    '<div class="panel-h"><h2>Stronger statistics: paired differences and evaluation setup</h2>'+EXL+'</div>'+
+    '<div class="cards2"><div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Paired difference on the same tasks</div>'+
+      '<div class="tblwrap"><table><tr><th>Comparison</th><th class="num">Difference</th><th class="num">95% CI</th></tr>'+
+      rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num pos">+'+r[1].toFixed(1)+' pts</td><td class="num">± '+r[2].toFixed(1)+'</td></tr>').join('')+'</table></div>'+
+      '<div class="foot-note">Example data. Each setup is scored on the same held-out tasks, and the difference is taken task by task. Paired intervals are narrower than comparing two separate scores, because task difficulty cancels out.</div></div>'+
+    '<div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">What the intervals account for</div><ul class="clean small muted">'+
+      '<li><b>Clustered errors:</b> tasks built from the same source record or case tend to be right or wrong together. Intervals are clustered by source task, so they are not too narrow.</li>'+
+      '<li><b>Random seeds:</b> each setup was trained '+s.seeds+' times with different random seeds. Seed-to-seed spread on the private benchmark was ± '+s.spread.toFixed(1)+' pts; the intervals include it.</li>'+
+      '<li><b>Setup matters:</b> changing the harness, prompt format or decoding can shift scores by several points, so all three setups use the same setup, stated below.</li></ul></div></div>'+
+    '<div style="font-weight:600;font-size:13.5px;margin:14px 0 8px">Evaluation setup (same for all three training setups)</div>'+
+    '<div class="setup">'+
+      '<div class="s"><div class="k">Harness</div><div class="v">Valcedia eval harness v0 (example), fixed prompt per task kind</div></div>'+
+      '<div class="s"><div class="k">Decoding</div><div class="v">Greedy for pass@1 scores; temperature 0.7 sampling for pass@k</div></div>'+
+      '<div class="s"><div class="k">Attempts</div><div class="v">1 attempt per task for headline scores; 16 sampled attempts for pass@k</div></div>'+
+      '<div class="s"><div class="k">Runs and scoring</div><div class="v">'+s.seeds+' seeds per setup · scored on '+d.bench.n.toLocaleString()+' held-out tasks · graders from the report on step 4</div></div>'+
+    '</div>'+
+    '<div class="foot-note">Example data. Setup details are placeholders for the demo.</div>'+
+  '</div>';
+}
+function passkPanel(d){
+  const p = d.passk;
+  const gap1 = (p.slice[0]-p.pub[0]).toFixed(1), gap16 = (p.slice[4]-p.pub[4]).toFixed(1);
+  return '<div class="card" id="passkPanel" style="margin-top:16px">'+
+    '<div class="panel-h"><h2>pass@k: did training widen what the model can do?</h2>'+EXL+'</div>'+
+    '<div class="cards2"><div>'+passkChart(d)+
+      '<div class="legend"><span><i style="background:#94a3b8"></i>Base model (no training)</span><span><i style="background:#0f9d8a"></i>Trained on public tasks</span><span><i style="background:#3b4bd8"></i>Trained on this company\'s slice</span></div>'+
+      '<div class="note">pass@k shows whether training widened what the model can do or only made it more consistent on the first try.</div></div>'+
+    '<div><div class="tblwrap"><table><tr><th>Setup</th>'+KS.map(k=>'<th class="num">pass@'+k+'</th>').join('')+'</tr>'+
+      [p.base,p.pub,p.slice].map((s,i)=>'<tr><td>'+SETUP_NAMES[i]+'</td>'+s.map(v=>'<td class="num">'+v.toFixed(1)+'%</td>').join('')+'</tr>').join('')+'</table></div>'+      '<div class="tblwrap pk-mobile"><table><tr><th>k</th><th class="num">Base</th><th class="num">Public tasks</th><th class="num">Company slice</th></tr>'+KS.map((k,j)=>'<tr><td>pass@'+k+'</td>'+[p.base,p.pub,p.slice].map(sr=>'<td class="num">'+sr[j].toFixed(1)+'%</td>').join('')+'</tr>').join('')+'</table></div>'+
+      '<ul class="clean small muted" style="margin-top:10px"><li>pass@k is the share of tasks solved at least once in k sampled attempts.</li>'+
+      '<li>In this example the company-slice model leads public-tasks training by '+gap1+' pts at pass@1 and still by '+gap16+' pts at pass@16, which points to more tasks becoming solvable, not only more consistent first tries.</li>'+
+      '<li>Example data, for '+esc(d.name)+' only.</li></ul></div></div>'+
+  '</div>';
+}
+
+/* ---------------- screens ---------------- */
+function screenCatalogue(){
+  const caps = ['All', ...Array.from(new Set(ALL.flatMap(d=>d.caps)))];
+  const list = ALL.filter(d => state.cap==='All' || d.caps.includes(state.cap));
+  return head('Find data by what it can teach a model', 'Browse company datasets one company at a time. Each card shows a measured utility score from Valcedia\'s checks, instead of token counts or volume alone. Filter by the capability you want to improve.') +
+  '<div class="card" style="margin-bottom:16px;padding:14px 18px"><div class="row"><b style="font-size:13px">Capability:</b><div class="chips">'+caps.map(c=>'<button class="chip'+(c===state.cap?' on':'')+'" onclick="setCap(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('')+'</div></div></div>' +
+  '<div class="grid g3">' + list.map(d =>
+    '<div class="card ds">'+
+      '<div class="between">'+tag(d)+'<span class="tag ex">Fictional</span></div>'+
+      '<div><h3>'+esc(d.name)+'</h3><div class="small muted">'+esc(d.kind)+'</div></div>'+
+      '<div class="score">'+ring(d.utility)+'<div><div style="font-weight:600">Measured utility '+d.utility+'/100</div><div class="small muted">Combines hardness for today\'s models, novelty and training signal</div></div></div>'+
+      '<dl class="kv"><dt>Will license</dt><dd>'+esc(d.license)+' of dataset</dd><dt>Licensed slice used here</dt><dd>'+d.slice+'% (random)</dd><dt>Size</dt><dd style="font-weight:500">'+esc(d.size)+'</dd><dt>Formats</dt><dd style="font-weight:500">'+esc(d.formats)+'</dd></dl>'+
+      '<div class="small muted">'+esc(d.offers)+'</div>'+
+      '<div class="chips">'+d.caps.map(c=>'<span class="tag">'+esc(c)+'</span>').join('')+'</div>'+
+      '<div class="row" style="margin-top:auto"><button class="btn primary" onclick="openDs(\''+d.id+'\')">Evaluate this dataset</button><button class="btn sm" onclick="addCompare(\''+d.id+'\')">+ Compare</button></div>'+
+    '</div>').join('') + (list.length?'':'<div class="card muted">No example datasets match this capability.</div>') + '</div>' +
+  '<div class="card" style="margin-top:16px"><div class="row"><b>How evaluation works:</b><span class="muted">You explore the whole dataset inside Valcedia\'s secure environment. Aggregate answers and scores come out; the raw data never leaves, so the seller\'s data stays protected.</span></div></div>' +
+  pager();
+}
+
+function screenOverview(){
+  const d = byId(state.ds);
+  const q = d.quality;
+  return head(esc(d.name), 'Aggregate view of the whole dataset, computed on all of it. No seller-picked sample, and no raw data handed over.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<div class="row" style="margin-bottom:14px">'+tag(d)+'<span class="tag ex">Fictional company</span><span class="tag">Will license '+esc(d.license)+'</span><span class="tag">Evaluation uses a random '+d.slice+'% slice</span></div>'+
+  '<div class="stats">'+
+    '<div class="stat"><div class="k">Measured utility</div><div class="v">'+d.utility+'<span class="small muted">/100</span></div><div class="h">Not based on volume</div></div>'+
+    '<div class="stat"><div class="k">Novelty vs public data</div><div class="v">'+d.novelty+'%</div><div class="h">Share with no close public match</div></div>'+
+    '<div class="stat"><div class="k">Overlap with public benchmarks</div><div class="v">'+d.contam+'%</div><div class="h">'+esc(d.contamNote)+'</div></div>'+
+    '<div class="stat"><div class="k">Tasks in learnable band</div><div class="v">'+d.learnable+'%</div><div class="h">Models sometimes solve, sometimes fail</div></div>'+
+  '</div>'+
+  '<div class="grid g2">'+
+    '<div class="card"><h2>Topics</h2>'+hbars(d.topics,{unit:'%'})+'</div>'+
+    '<div class="card"><h2>Difficulty for current models</h2>'+hbars(d.diff,{unit:'%', color:'#0f9d8a'})+'<div class="foot-note">Estimated by running reference models on tasks built from the slice.</div></div>'+
+    '<div class="card"><h2>Formats</h2>'+hbars(d.fmt,{unit:'%', color:'#6d7cf5'})+'</div>'+
+    '<div class="card"><h2>Time range</h2>'+hbars(d.years,{color:'#8b5cf6'})+'<div class="foot-note">Share of records by year created (%)</div></div>'+
+  '</div>'+
+  '<div class="grid g2" style="margin-top:16px">'+
+    '<div class="card"><h2>Data quality</h2>'+hbars(q,{unit:'%', color:'#d97706', max:10})+'<div class="foot-note">Share of records flagged. Scale capped at 10%.</div></div>'+
+    '<div class="card"><h2>Contamination and novelty</h2>'+
+      '<div style="margin-bottom:12px"><div class="between small"><span>Overlap with public benchmarks</span><b>'+d.contam+'%</b></div><div class="meter"><div style="width:'+Math.min(100,d.contam*8)+'%;background:#dc2626"></div></div></div>'+
+      '<div style="margin-bottom:12px"><div class="between small"><span>Novel vs public data</span><b>'+d.novelty+'%</b></div><div class="meter"><div style="width:'+d.novelty+'%;background:#0f9d8a"></div></div></div>'+
+      '<p class="small muted" style="margin:0">Low overlap means benchmark scores on this data are less likely to be inflated by data the model has already seen. High novelty means the data covers situations public data does not.</p></div>'+
+  '</div>'+
+  '<div class="card" style="margin-top:16px"><div class="between"><h2 style="margin:0">Random previews</h2><span class="tag good">Seller-approved previews</span></div>'+
+    '<p class="small muted">Picked at random from the dataset, not chosen by the seller, and approved by the seller for viewing. Identifying details are removed.</p>'+
+    '<div class="grid '+(d.previews.length>=3?'g3':'g2')+'">'+d.previews.map((p,i)=>'<div class="preview"><div class="ph"><span>'+esc(p[0])+'</span><span class="muted">random #'+(i+1)+'</span></div><pre>'+esc(p[1])+'</pre></div>').join('')+'</div></div>'+
+  pager();
+}
+
+function screenAsk(){
+  const d = byId(state.ds);
+  const ans = state.answers[d.id];
+  return head('Ask the dataset', 'Ask questions in plain English about <b>'+esc(d.name)+'</b>. Answers are computed on the full dataset and returned only as totals, shares or charts.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<div class="grid" style="grid-template-columns:340px 1fr">'+
+    '<div class="card"><h2>Suggested questions</h2><div class="grid" style="gap:8px">'+d.questions.map((q,i)=>'<button class="qbtn'+(ans&&ans.i===i?' on':'')+'" onclick="askQ('+i+')">'+esc(q.q)+'</button>').join('')+'</div>'+
+      '<div class="locknote"><span>🔒</span><span>Raw rows are never returned. Queries are logged and rate-limited so nobody can rebuild the dataset one question at a time.</span></div></div>'+
+    '<div class="card"><div class="ask-box"><input id="askInput" placeholder="e.g. What share of records ...?" value="'+(ans?esc(ans.q):'')+'" onkeydown="if(event.key===\'Enter\')askFree()"><button class="btn primary" onclick="askFree()">Ask</button></div>'+
+      '<div style="margin-top:16px">'+(ans ? answerHtml(d, ans) : '<div class="muted" style="padding:30px 0;text-align:center">Pick a suggested question or type your own to see an aggregate answer.</div>')+'</div></div>'+
+  '</div>'+
+  '<div class="card" style="margin-top:16px"><h2>Your queries in this session</h2>'+(state.asked[d.id] && state.asked[d.id].length ? '<div class="tblwrap"><table><tr><th>#</th><th>Question</th><th>Returned</th></tr>'+state.asked[d.id].map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(q)+'</td><td><span class="tag good">Aggregate only</span></td></tr>').join('')+'</table>' : '<div class="muted small">No questions asked yet.</div>')+'</div>'+
+  pager();
+}
+function answerHtml(d, ans){
+  let chart = '';
+  if(ans.chart){ chart = '<div style="margin-top:12px">'+hbars(ans.chart.data,{unit:ans.chart.unit, color:'#3b4bd8'})+'</div>'; }
+  return '<div class="answer"><div class="small muted">Question</div><div style="font-weight:600;margin-bottom:8px">'+esc(ans.q)+'</div><div class="small muted">Aggregate answer · computed on 100% of the dataset</div><div style="font-size:15px">'+esc(ans.a)+'</div>'+chart+
+    '<div class="locknote"><span>🔒</span><span>No individual records were returned. This query was added to the audit trail.</span></div></div>';
+}
+
+function screenBenchmark(){
+  const d = byId(state.ds);
+  const bench = Math.round(d.slice*0.4), train = d.slice - bench;
+  const overall = MODELS.map((m,i)=>{ const vals=d.bench.skills.map(s=>s[1+i]); return [m, +(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)]; });
+  const weakest = [...d.bench.skills].sort((a,b)=>a[1]-b[1]).slice(0,2);
+  return head('Private benchmark from the licensed slice', 'Part of the random '+d.slice+'% slice from <b>'+esc(d.name)+'</b> becomes a private benchmark. Current models are run on it (inference only, so it is cheap). If strong models score badly, the tasks are hard. If they fail on skills public benchmarks do not test, the tasks are new.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<div class="grid g2">'+
+    '<div class="card"><h2>How the licensed slice is split</h2>'+
+      '<div class="splitbar"><div style="width:'+(100-d.slice)+'%;background:#cbd5e1;color:#334155">Rest of dataset · not licensed yet ('+(100-d.slice)+'%)</div><div style="width:'+bench+'%;background:#3b4bd8" title="Private benchmark ('+bench+'%)">'+bench+'%</div><div style="width:'+train+'%;background:#0f9d8a" title="Training part ('+train+'%)">'+train+'%</div></div>'+
+      '<div class="legend"><span><i style="background:#cbd5e1"></i>Not licensed yet ('+(100-d.slice)+'%)</span><span><i style="background:#3b4bd8"></i>Private benchmark ('+bench+'%)</span><span><i style="background:#0f9d8a"></i>Training part ('+train+'%)</span></div>'+
+      '<ul class="clean small muted"><li>The slice is a <b>random '+d.slice+'%</b> of the company\'s dataset, so it represents the whole lot better than a seller-picked sample.</li><li>The private benchmark part is kept out of all training.</li><li>Benchmark size: <b>'+d.bench.n.toLocaleString()+' tasks</b> built from this part.</li></ul></div>'+
+    '<div class="card"><h2>Slice composition</h2>'+donut([{label:'Not licensed yet',value:100-d.slice,color:'#cbd5e1'},{label:'Training part of slice',value:train,color:'#0f9d8a'},{label:'Private benchmark',value:bench,color:'#3b4bd8'}])+'</div>'+
+  '</div>'+
+  '<div class="grid g2" style="margin-top:16px">'+
+    '<div class="card"><h2>Model scores on the private benchmark</h2>'+hbars(Object.fromEntries(overall),{unit:'%', max:100})+
+      '<div class="legend"><span><i style="background:#3b4bd8"></i>Average success rate across skills (%)</span></div>'+
+      '<div class="foot-note">Example data. 95% intervals, clustered by source task, are about ±2 to ±3 pts. See the stronger-statistics panel on the Training proof screen.</div>'+
+      '<div class="foot-note">Even the best model scores '+Math.max(...overall.map(o=>o[1]))+'%, so the tasks are hard for today\'s models.</div></div>'+
+    '<div class="card"><h2>Where models fail, by skill</h2>'+skillChart(d)+'</div>'+
+  '</div>'+
+  '<div class="card" style="margin-top:16px"><h2>What this tells a buyer</h2><div class="grid g3">'+
+    '<div><span class="tag warn">Hard</span><p class="small">Frontier models solve fewer than half the tasks on this private benchmark.</p></div>'+
+    '<div><span class="tag warn">New</span><p class="small">The weakest skills, such as “'+esc(weakest[0][0].toLowerCase())+'”, are not directly covered by common public benchmarks.</p></div>'+
+    '<div><span class="tag good">Cheap to check</span><p class="small">This step needs only inference, no training, so it gives an early signal before any training spend.</p></div>'+
+  '</div></div>'+
+  '<div class="row" style="margin-top:16px"><span class="small muted">Trust checks:</span><a class="jump" href="#taskAudit" onclick="jumpTo(\'taskAudit\');return false">Task audit ↓</a><a class="jump" href="#graderReport" onclick="jumpTo(\'graderReport\');return false">Grader and reward-hacking report ↓</a></div>'+
+  auditPanel(d)+
+  graderPanel(d)+
+  pager();
+}
+
+function screenTraining(){
+  const d = byId(state.ds);
+  const names = ['Base model|(no training)','Trained on|public tasks','Trained on|this company\'s slice'];
+  const series = [
+    {name:'Private benchmark (this company)', color:'#3b4bd8', values:d.train.priv, ci:d.train.ci},
+    {name:'Public benchmarks (average)', color:'#0f9d8a', values:d.train.pub, ci:d.train.ci.map(c=>+(c-0.6).toFixed(1))}
+  ];
+  const gainPriv = (d.train.priv[2]-d.train.priv[1]).toFixed(1), gainPub=(d.train.pub[2]-d.train.pub[1]).toFixed(1);
+  return head('Training proof', 'Same base model and same training compute in all three setups. Only the training data changes. Scored on <b>'+esc(d.name)+'</b>\'s held-out private benchmark and on public benchmarks. Error bars show 95% confidence intervals.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<div class="stats" style="grid-template-columns:repeat(3,1fr)">'+
+    '<div class="stat"><div class="k">Gain on private benchmark vs public-tasks training</div><div class="v" style="color:#3b4bd8">+'+gainPriv+' pts</div><div class="h">Model learned this company\'s specific work</div></div>'+
+    '<div class="stat"><div class="k">Gain on public benchmarks vs public-tasks training</div><div class="v" style="color:#0f9d8a">+'+gainPub+' pts</div><div class="h">Stronger claim: learning carries over</div></div>'+
+    '<div class="stat"><div class="k">Compute per setup</div><div class="v">Same</div><div class="h">Matched budget and base model</div></div>'+
+  '</div>'+
+  '<div class="grid" style="grid-template-columns:1.25fr 1fr">'+
+    '<div class="card"><h2>Scores by training setup</h2>'+groupedBars(names, series)+
+      '<div class="legend">'+series.map(s=>'<span><i style="background:'+s.color+'"></i>'+s.name+'</span>').join('')+'<span>│ error bar: 95% CI</span></div></div>'+
+    '<div class="card"><h2>Learning curve on this company\'s slice</h2>'+lineChart(d.curve,{ymin:0,ymax:60})+'<div class="foot-note">Private benchmark success rate (%) over training steps, model trained on this company\'s slice.</div></div>'+
+  '</div>'+
+  '<div class="grid g2" style="margin-top:16px">'+
+    '<div class="card"><h2>Task difficulty: are tasks in the learnable middle?</h2>'+difficultyChart(d.pass)+'<div class="foot-note">Share of tasks by how often reference models solve them. Tasks in the middle band give the most useful training signal.</div></div>'+
+    '<div class="card"><h2>Numbers behind the chart</h2><table><tr><th>Setup</th><th>Private benchmark</th><th>Public benchmarks</th></tr>'+
+      names.map((n,i)=>'<tr><td>'+n.replace('|',' ')+'</td><td>'+d.train.priv[i].toFixed(1)+'% ± '+d.train.ci[i].toFixed(1)+'</td><td>'+d.train.pub[i].toFixed(1)+'% ± '+(d.train.ci[i]-0.6).toFixed(1)+'</td></tr>').join('')+'</table>'+
+      '<ul class="clean small muted"><li>Improvement on the company\'s own held-out tasks is expected; the public-benchmark gain is the stronger and usually smaller claim.</li><li>Benchmark questions are kept out of training and checked for overlap.</li><li>Results are for this company only; datasets are not mixed.</li></ul></div>'+
+  '</div>'+
+  passkPanel(d)+
+  statsPanel(d)+
+  pager();
+}
+
+function screenEval(){
+  const d = byId(state.ds);
+  const benches = ['Private benchmark (this company)','Public coding benchmark (example)','Public engineering benchmark (example)','Public workflow benchmark (example)'];
+  const done = state.evalState==='done';
+  return head('Run your own eval', 'Bring your own evaluation, or use a Valcedia benchmark. It runs inside the secure environment on <b>'+esc(d.name)+'</b>\'s data. Only scores and summaries come out.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<div class="grid" style="grid-template-columns:380px 1fr">'+
+    '<div class="card"><h2>1. Choose the evaluation</h2>'+
+      '<div class="opt-card'+(state.evalChoice==='valcedia'?' on':'')+'" onclick="setEvalChoice(\'valcedia\')"><b>Use a Valcedia benchmark</b><div class="small muted">Ready-made, checked benchmarks</div>'+
+        (state.evalChoice==='valcedia'?'<select class="sel" style="margin-top:8px;width:100%" onclick="event.stopPropagation()" onchange="state_setBench(this.value)">'+benches.map(b=>'<option'+(b===state.evalBench?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select>':'')+'</div>'+
+      '<div class="opt-card'+(state.evalChoice==='own'?' on':'')+'" onclick="setEvalChoice(\'own\')" style="margin-top:10px"><b>Upload my own eval</b><div class="small muted">Your scoring script or benchmark, run in the sandbox</div>'+
+        (state.evalChoice==='own'?'<div style="margin-top:8px">'+(state.evalUploaded?'<span class="tag good">my_eval_pipeline.zip · uploaded (simulated)</span>':'<button class="btn sm" onclick="event.stopPropagation();uploadEval()">Simulate upload</button>')+'</div>':'')+'</div>'+
+      '<h2 style="margin-top:18px">2. Model to evaluate</h2><select class="sel" style="width:100%"><option>Your model (bring your own checkpoint)</option>'+MODELS.map(m=>'<option>'+m+'</option>').join('')+'</select>'+
+      '<button class="btn primary" style="margin-top:16px;width:100%" '+(state.evalState==='running'||(state.evalChoice==='own'&&!state.evalUploaded)?'disabled':'')+' onclick="runEval()">'+(state.evalState==='running'?'Running…':'Run evaluation')+'</button>'+
+      (state.evalChoice==='own'&&!state.evalUploaded?'<div class="foot-note">Upload an eval first (simulated).</div>':'')+
+    '</div>'+
+    '<div class="card"><h2>3. Run and results</h2>'+
+      '<div class="progress"><div style="width:'+state.evalPct+'%"></div></div>'+
+      '<div class="log" style="margin-top:10px" id="evallog">'+(state.evalLog||'<div class="muted">No run yet.</div>')+'</div>'+
+      (done ? evalResults(d) : '')+
+      '<div class="locknote"><span>🔒</span><span>Your eval runs on the data inside the secure environment. The data is not copied out, and only scores and summaries are returned.</span></div>'+
+    '</div>'+
+  '</div>'+
+  pager();
+}
+function evalResults(d){
+  const base = d.train.priv[0];
+  const rows = [[MODELS[0], base+17.2],[MODELS[1], base+12.6],[MODELS[2], base+5.1],[MODELS[3], base-3.4],['Your model', base+8.3]];
+  return '<div style="margin-top:14px"><div class="between"><b>Scores only</b><span class="tag ex">Example data</span></div><table><tr><th>Model</th><th>Score</th><th>95% CI</th><th>Output returned</th></tr>'+
+    rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+r[1].toFixed(1)+'%</b></td><td>± 2.1</td><td class="muted small">Score + per-skill summary</td></tr>').join('')+'</table></div>';
+}
+
+function screenCompare(){
+  const sel = state.compare.map(byId);
+  const metrics = [['Measured utility','utility','/100'],['Novelty vs public data','novelty','%'],['Tasks in learnable band','learnable','%'],['Hard tasks','hard','%'],['Overlap with public benchmarks','contam','%']];
+  return head('Compare datasets', 'Optional side-by-side view of two or three companies. Each dataset is still evaluated on its own; nothing is mixed.', '') +
+  '<div class="card" style="margin-bottom:16px"><div class="row"><b style="font-size:13px">Datasets to compare:</b>'+ALL.map(d=>{const on=state.compare.includes(d.id);return '<button class="chip'+(on?' on':'')+'" onclick="toggleCompare(\''+d.id+'\')">'+esc(d.name)+'</button>';}).join('')+'</div><div class="foot-note">Pick two or three.</div></div>'+
+  '<div class="card"><div class="tblwrap"><table class="cmptbl"><tr><th style="width:230px">Metric</th>'+sel.map(d=>'<th>'+esc(d.name)+'<div>'+tag(d)+' <span class="tag ex">Fictional</span></div></th>').join('')+'</tr>'+
+    metrics.map(m=>'<tr><td>'+m[0]+'</td>'+sel.map(d=>'<td><div class="row"><b style="width:52px">'+d[m[1]]+m[2]+'</b><div style="flex:1;min-width:80px" class="meter"><div style="width:'+d[m[1]]+'%;background:'+(m[1]==='contam'?'#dc2626':'#3b4bd8')+'"></div></div></div></td>').join('')+'</tr>').join('')+
+    '<tr><td>Domain</td>'+sel.map(d=>'<td>'+esc(d.domain)+'</td>').join('')+'</tr>'+
+    '<tr><td>Will license</td>'+sel.map(d=>'<td>Up to '+esc(d.license.replace('Up to ',''))+' of dataset</td>').join('')+'</tr>'+
+    '<tr><td>Size</td>'+sel.map(d=>'<td class="small">'+esc(d.size)+'</td>').join('')+'</tr>'+
+    '<tr><td>Gain on public benchmarks after training on slice</td>'+sel.map(d=>'<td>+'+(d.train.pub[2]-d.train.pub[1]).toFixed(1)+' pts</td>').join('')+'</tr>'+
+    '<tr><td></td>'+sel.map(d=>'<td><button class="btn sm" onclick="openDs(\''+d.id+'\')">Open dataset</button></td>').join('')+'</tr>'+
+  '</table></div></div>'+
+  '<div class="grid" style="grid-template-columns:repeat('+sel.length+',1fr);margin-top:16px">'+sel.map(d=>'<div class="card"><h2>'+esc(d.name)+' · topics</h2>'+hbars(d.topics,{unit:'%'})+'</div>').join('')+'</div>'+
+  pager();
+}
+
+function screenDeal(){
+  const d = byId(state.ds);
+  const excl = [['non','Non-exclusive','Use alongside other buyers. Lowest price.'],['domain','Exclusive within a domain or time window','No other buyer in your segment for a set period.'],['full','Fully exclusive','Only you can license this dataset.']];
+  const myAudit = [...audit];
+  return head('Deal room', 'Licence terms for <b>'+esc(d.name)+'</b>, and a full record of what you queried and ran.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<div class="grid g2">'+
+    '<div class="card"><h2>Licence terms</h2><dl class="kv" style="grid-template-columns:auto 1fr"><dt>Seller</dt><dd>'+esc(d.name)+' <span class="tag ex">Fictional</span></dd><dt>Available to license</dt><dd>'+esc(d.license)+' of dataset</dd><dt>Evaluated slice</dt><dd>Random '+d.slice+'%</dd><dt>Permitted use</dt><dd>Model training and evaluation (placeholder)</dd><dt>Redistribution</dt><dd>Not permitted (placeholder)</dd><dt>Price</dt><dd>'+esc(d.price)+'</dd></dl>'+
+      '<h2 style="margin-top:18px">Exclusivity</h2>'+excl.map(e=>'<div class="opt-card'+(state.excl===e[0]?' on':'')+'" style="margin-bottom:8px" onclick="setExcl(\''+e[0]+'\')"><b>'+e[1]+'</b><div class="small muted">'+e[2]+'</div></div>').join('')+
+      '<button class="btn primary" style="margin-top:8px" onclick="requestAccess()">'+(state.requested?'Access requested (demo)':'Request access')+'</button>'+
+      '<div class="foot-note">Demo only: nothing is submitted or sent.</div>'+
+      (state.requested?'<div class="banner" style="margin-top:10px;background:#ecfdf5;border-color:#a7f3d0;color:#065f46"><span>✓</span><span>Request recorded in this demo for '+esc(d.name)+' ('+excl.find(e=>e[0]===state.excl)[1].toLowerCase()+'). No message was sent.</span></div>':'')+
+    '</div>'+
+    '<div class="card"><h2>Audit trail</h2><p class="small muted">Everything your team queried or ran on this dataset. Sellers can see the same log, which builds trust on both sides.</p><div class="tblwrap"><table><tr><th>Time</th><th>Action</th><th>Detail</th></tr>'+myAudit.map(a=>'<tr><td class="small">'+a.t+'</td><td>'+esc(a.a)+'</td><td class="small muted">'+esc(a.d)+'</td></tr>').join('')+'</table></div></div>'+
+  '</div>'+
+  pager();
+}
+
+/* ---------------- actions ---------------- */
+function render(){
+  nav();
+  const fn = {catalogue:screenCatalogue, overview:screenOverview, ask:screenAsk, benchmark:screenBenchmark, training:screenTraining, eval:screenEval, compare:screenCompare, deal:screenDeal}[state.screen];
+  document.getElementById('main').innerHTML = fn();
+  window.scrollTo(0,0);
+}
+function jumpTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+function go(s){ state.screen = s; if(location.hash.slice(1)!==s) history.replaceState(null,'','#'+s); render(); }
+function pickDs(id){ state.ds = id; render(); }
+function openDs(id){ state.ds = id; logAudit('Opened dataset overview', byId(id).name); go('overview'); }
+function setCap(c){ state.cap = c; render(); }
+function askQ(i){ const d=byId(state.ds); const q=d.questions[i]; state.answers[d.id]={i, q:q.q, a:q.a, chart:q.chart}; (state.asked[d.id] ||= []).push(q.q); logAudit('Asked the dataset', d.name+': '+q.q); render(); }
+function askFree(){
+  const d=byId(state.ds); const v=(document.getElementById('askInput').value||'').trim(); if(!v) return;
+  const match = d.questions.findIndex(q=>q.q.toLowerCase()===v.toLowerCase());
+  if(match>=0){ return askQ(match); }
+  const words = v.toLowerCase().split(/\W+/).filter(w=>w.length>3);
+  let best=-1, score=0; d.questions.forEach((q,i)=>{ const s=words.filter(w=>q.q.toLowerCase().includes(w)).length; if(s>score){score=s;best=i;} });
+  if(best>=0){ const q=d.questions[best]; state.answers[d.id]={i:best, q:v, a:'Closest matching prepared answer: '+q.a, chart:q.chart}; }
+  else { state.answers[d.id]={i:-1, q:v, a:'This demo only has prepared answers for the suggested questions. In the real platform, this question would be answered as an aggregate over the full dataset.', chart:null}; }
+  (state.asked[d.id] ||= []).push(v); logAudit('Asked the dataset', d.name+': '+v); render();
+}
+function setEvalChoice(c){ state.evalChoice=c; state.evalState='idle'; state.evalPct=0; state.evalLog=null; render(); }
+function state_setBench(v){ state.evalBench=v; }
+function uploadEval(){ state.evalUploaded=true; render(); }
+function runEval(){
+  if(state.evalState==='running') return;
+  state.evalState='running'; state.evalPct=0; state.evalLog='';
+  const d=byId(state.ds);
+  const name = state.evalChoice==='own' ? 'my_eval_pipeline.zip (buyer upload)' : state.evalBench;
+  const msgs=['Queued in secure sandbox','Loading '+name,'Checking eval for data-export attempts: none found','Running on '+d.name+' data (data stays inside)','Scoring…','Done. Returning scores only'];
+  render();
+  let k=0;
+  const timer=setInterval(()=>{
+    k++; state.evalPct=Math.min(100, k*100/msgs.length);
+    const log=document.getElementById('evallog'); if(log) log.innerHTML = msgs.slice(0,k).map(m=>'<div>› '+esc(m)+'</div>').join('');
+    const bar=document.querySelector('.progress div'); if(bar) bar.style.width=state.evalPct+'%';
+    if(k>=msgs.length){ clearInterval(timer); state.evalState='done'; state.evalLog = msgs.map(m=>'<div>› '+esc(m)+'</div>').join(''); logAudit('Ran evaluation', d.name+': '+name); if(state.screen==='eval') render(); }
+  }, 450);
+}
+function toggleCompare(id){
+  const i=state.compare.indexOf(id);
+  if(i>=0){ if(state.compare.length>2) state.compare.splice(i,1); else toast('Keep at least two datasets to compare.'); }
+  else { if(state.compare.length>=3) state.compare.shift(); state.compare.push(id); }
+  render();
+}
+function addCompare(id){ if(!state.compare.includes(id)){ if(state.compare.length>=3) state.compare.shift(); state.compare.push(id);} toast(byId(id).name+' added to comparison.'); }
+function setExcl(e){ state.excl=e; render(); }
+function requestAccess(){ if(!state.requested){ state.requested=true; logAudit('Requested access', byId(state.ds).name); } render(); }
+
+window.addEventListener('hashchange', ()=>{ const s=location.hash.slice(1); if(STEPS.some(x=>x.id===s)){ state.screen=s; render(); } });
+const init = location.hash.slice(1); if(STEPS.some(x=>x.id===init)) state.screen = init;
+render();
+</script>
+</body>
+</html>
