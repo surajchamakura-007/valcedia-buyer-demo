@@ -6,214 +6,261 @@
 <title>Valcedia — Buyer demo (example data)</title>
 <style>
 :root{
-  --bg:#f5f7fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6b82; --line:#e3e8f0;
-  --brand:#3b4bd8; --brand2:#6d7cf5; --brand-soft:#eef0ff;
-  --teal:#0f9d8a; --amber:#d97706; --red:#dc2626; --green:#15803d;
-  --side:#0f1530;
+  --bg:#fafaf8; --card:#ffffff; --ink:#1b1f24; --muted:#646b75; --faint:#8a9099; --line:#e6e6e1; --line2:#d6d6cf;
+  --accent:#1f4f46; --accent-soft:#eef3f1; --bar:#c9d3cf; --warm:#b7791f;
+  --side:#ffffff;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer}
-a{color:var(--brand);text-decoration:none}
-.topbar{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.2px}
-.logo .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#8b5cf6);color:#fff;display:grid;place-items:center;font-size:14px}
-.logo small{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
-.topright{display:flex;align-items:center;gap:12px}
-.demo-pill{background:#fff7e6;color:#92400e;border:1px solid #fcd9a0;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
-.buyer{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
-.avatar{width:28px;height:28px;border-radius:50%;background:#dbe2ff;color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:12px}
-.layout{display:flex;min-height:calc(100vh - 56px)}
-.side{width:250px;flex:0 0 250px;background:var(--side);color:#cbd5e1;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
-.side .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7c8aa8;padding:8px 10px 6px}
-.step{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:#cbd5e1;border:none;background:none;text-align:left;width:100%}
-.step:hover{background:#1b2347}
-.step.active{background:var(--brand);color:#fff}
-.step .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:#232c57;color:#cbd5e1;flex:0 0 22px}
-.step.active .num{background:#fff;color:var(--brand)}
-.step .opt{margin-left:auto;font-size:10px;color:#7c8aa8}
-.step.active .opt{color:#dbe2ff}
-.side .current{margin-top:auto;background:#1b2347;border-radius:10px;padding:12px;font-size:12px}
-.side .current b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
-.main{flex:1;padding:24px 28px 40px;max-width:1280px;min-width:0}
-.banner{display:flex;align-items:center;gap:10px;background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:10px;padding:8px 14px;font-size:12.5px;margin-bottom:18px}
-.banner b{color:#92400e}
-h1{font-size:24px;margin:0 0 4px;letter-spacing:-.4px}
-h2{font-size:16px;margin:0 0 12px}
-.sub{color:var(--muted);margin:0 0 20px;max-width:860px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.grid{display:grid;gap:16px}
+a{color:var(--accent)}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.2px}
+.logo .mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.logo small{font-weight:400;color:var(--muted);font-size:13px;margin-left:2px}
+.topright{display:flex;align-items:center;gap:16px}
+.demo-pill{color:#7a5a12;font-size:12.5px;font-weight:500}
+.demo-pill::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#d9a53a;margin-right:7px;vertical-align:1px}
+.buyer{color:var(--muted);font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.side{width:252px;flex:0 0 252px;background:var(--side);border-right:1px solid var(--line);padding:28px 16px;display:flex;flex-direction:column;gap:2px}
+.side .label{font-size:12px;color:var(--faint);padding:0 12px 10px}
+.step{display:flex;align-items:center;gap:11px;padding:9px 12px;white-space:nowrap;border-radius:8px;color:#3d434b;border:none;background:none;text-align:left;width:100%;font-size:14.5px}
+.step:hover{background:#f3f3ef}
+.step.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.step .num{width:20px;color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums;flex:0 0 20px}
+.step.active .num{color:var(--accent)}
+.step .opt{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:400}
+.side .current{margin-top:auto;border-top:1px solid var(--line);padding:16px 12px 0;font-size:12.5px;color:var(--muted)}
+.side .current b{display:block;color:var(--ink);font-size:13.5px;font-weight:600;margin:2px 0}
+.main{flex:1;padding:28px 48px 56px;max-width:1180px;min-width:0}
+.banner{font-size:13px;color:var(--muted);margin-bottom:22px}
+.banner b{color:#7a5a12;font-weight:600}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.5px;font-weight:650;line-height:1.2}
+h2{font-size:16px;margin:0 0 12px;font-weight:600}
+h3{font-size:15px;margin:0;font-weight:600}
+.sub{color:var(--muted);margin:0;font-size:15px}
+.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:34px}
+.pagehead .meta{color:var(--muted);font-size:14px;margin-top:6px}
+.headright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.sec{margin:0 0 40px}
+.q{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 12px;letter-spacing:.01em}
+.lead{font-size:22px;line-height:1.35;letter-spacing:-.3px;margin:0 0 6px;font-weight:550;max-width:820px}
+.lead b{font-weight:650}
+.note-line{color:var(--muted);font-size:14px;margin:14px 0 0}
+.trust{display:flex;gap:10px;align-items:flex-start;color:#3d434b;font-size:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.trust .tick{color:var(--accent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.grid{display:grid;gap:18px}
 .g2{grid-template-columns:1fr 1fr}
 .g3{grid-template-columns:repeat(3,1fr)}
-.g4{grid-template-columns:repeat(4,1fr)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.stat .k{font-size:12px;color:var(--muted)}
-.stat .v{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-top:2px}
-.stat .h{font-size:11.5px;color:var(--muted);margin-top:2px}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px}
-.btn:hover{border-color:#c7d0e0}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.primary:hover{background:#2f3ec2}
-.btn.ghost{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand)}
-.btn.sm{padding:5px 10px;font-size:12px}
-.btn:disabled{opacity:.55;cursor:default}
+.btn{border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:8px;padding:8px 15px;font-weight:550;font-size:14px}
+.btn:hover{border-color:#b9b9b0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#183e37}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.linkbtn{border:none;background:none;color:var(--accent);padding:0;font-size:14px;font-weight:500}
+.linkbtn:hover{text-decoration:underline}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .picker{flex:0 0 auto;white-space:nowrap}
-.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;background:#eef2f7;color:#475569}
-.tag.auto{background:#e0f2fe;color:#075985}
-.tag.code{background:#ede9fe;color:#5b21b6}
-.tag.erp{background:#dcfce7;color:#166534}
-.tag.ex{background:#fef3c7;color:#92400e}
-.tag.good{background:#dcfce7;color:#166534}
-.tag.warn{background:#ffedd5;color:#9a3412}
 .muted{color:var(--muted)}
-.small{font-size:12px}
+.small{font-size:13px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;color:#334155}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;color:#3d434b}
+.chip:hover{border-color:#a9a9a0}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.ds{display:flex;flex-direction:column;gap:12px;transition:box-shadow .15s,border-color .15s}
-.ds:hover{border-color:#c7d0fe;box-shadow:0 6px 18px rgba(59,75,216,.08)}
-.ds h3{margin:0;font-size:16px}
-.score{display:flex;align-items:center;gap:12px}
-.ring{width:58px;height:58px;flex:0 0 58px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.sel{border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;background:#fff;max-width:100%}
+
+/* catalogue */
+.dslist{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ds{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.ds .dom{font-size:13px;color:var(--muted)}
+.ds h3{font-size:18px;letter-spacing:-.2px}
+.ds .desc{color:#3d434b;font-size:14.5px;margin:0}
+.ds .actions{margin-top:8px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ds details.mini-details{margin-top:4px;border-top:1px solid var(--line);padding-top:2px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;font-size:13.5px;margin:0}
 .kv dt{color:var(--muted)}
-.kv dd{margin:0;font-weight:600;text-align:right}
-.kv dt{white-space:nowrap}
-.bars .b{display:grid;grid-template-columns:170px 1fr 48px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
-.bars .track{background:#eef2f7;border-radius:6px;height:12px;overflow:hidden}
-.bars .fill{height:100%;border-radius:6px;background:var(--brand)}
-.bars .val{text-align:right;color:#334155;font-variant-numeric:tabular-nums}
-.bars .lbl{color:#334155;line-height:1.25}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.kv dd{margin:0;text-align:right}
+.tag{display:inline-flex;align-items:center;border-radius:6px;padding:1px 8px;font-size:12.5px;background:#f1f1ed;color:#3d434b;margin:2px 4px 2px 0}
+
+/* components */
+.comps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.comp{padding:18px 22px 18px 0;margin-right:22px;border-right:1px solid var(--line)}
+.comp:last-child{border-right:none;margin-right:0}
+.comp .cn{font-weight:600;font-size:16px}
+.comp .cd{color:var(--muted);font-size:14px;margin-top:3px}
+.comp .cs{font-size:14px;margin-top:8px;color:#3d434b;font-variant-numeric:tabular-nums}
+
+/* big numbers */
+.bigs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.big{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.big .v{font-size:44px;font-weight:650;letter-spacing:-1.5px;line-height:1.05;font-variant-numeric:tabular-nums}
+.big .k{font-size:16px;font-weight:600;margin-top:10px}
+.big .h{font-size:14px;color:var(--muted);margin-top:3px}
+
+/* previews */
+.previews{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;min-width:0}
+.preview .ph{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#fbfbf9;color:#2b3036;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+
+/* details */
+details.details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 36px}
+details.details > summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+details.details > summary::-webkit-details-marker{display:none}
+details.details > summary::before{content:'';width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 2px 2px}
+details.details[open] > summary::before{transform:rotate(45deg);margin-bottom:-2px}
+details.details > summary .hint{font-weight:400;color:var(--muted);font-size:13.5px}
+details.mini-details > summary{cursor:pointer;list-style:none;padding:8px 0 2px;font-size:13.5px;color:var(--muted)}
+details.mini-details > summary::-webkit-details-marker{display:none}
+details.mini-details > summary::before{content:'▸ ';font-size:11px}
+details.mini-details[open] > summary::before{content:'▾ '}
+details.mini-details .kv{margin-top:8px}
+.dgroups{padding:4px 0 14px}
+.dgroup{padding:18px 0;border-top:1px solid #f0f0ec}
+.dgroup:first-child{border-top:none}
+.dgroup > h3{font-size:14.5px;margin-bottom:10px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.dsub{font-size:13.5px;font-weight:600;margin:0 0 8px;color:#3d434b}
+.dtext{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+
+/* bars */
+.bars .b{display:grid;grid-template-columns:minmax(0,180px) 1fr 52px;align-items:center;gap:12px;margin:8px 0;font-size:13.5px}
+.bars .track{background:#eeeeea;border-radius:4px;height:10px;overflow:hidden}
+.bars .fill{height:100%;border-radius:4px;background:var(--accent)}
+.bars .val{text-align:right;color:#3d434b;font-variant-numeric:tabular-nums}
+.bars .lbl{color:#3d434b;line-height:1.3}
+.scorebars .b{grid-template-columns:minmax(0,190px) 1fr 60px;margin:14px 0;font-size:15px}
+.scorebars .track{height:14px}
+.scorebars .fill{background:var(--bar)}
+.scorebars .b.best .fill{background:var(--accent)}
+.scorebars .b.best .lbl{font-weight:600;color:var(--ink)}
+.scorebars .val{font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:550}
 tr:last-child td{border-bottom:none}
-pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-.preview{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.preview .ph{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:12px}
-.preview pre{border-radius:0}
-.pager{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto;max-width:100%}
+.plain{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.cmptbl td:first-child{color:var(--muted)}
+.cmptbl th{font-size:14px;color:var(--ink);font-weight:600;padding-top:14px}
+.cmptbl th .dom{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+
+/* ask */
+.block{margin-bottom:26px}
+.block .bl{font-size:14px;font-weight:600;margin-bottom:10px}
+.block .bl span{font-weight:400;color:var(--muted)}
+.compick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cp{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line2);background:#fff;border-radius:10px;padding:13px 15px;color:var(--ink)}
+.cp .box{width:18px;height:18px;border-radius:5px;border:1.5px solid #b9b9b0;flex:0 0 18px;margin-top:2px;display:grid;place-items:center;font-size:12px;color:#fff}
+.cp.on{border-color:var(--accent);background:var(--accent-soft)}
+.cp.on .box{background:var(--accent);border-color:var(--accent)}
+.cp .cn{font-weight:600;font-size:14.5px}
+.cp .cd{font-size:13px;color:var(--muted);line-height:1.35}
 .ask-box{display:flex;gap:8px}
-.ask-box input{flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:11px 14px;font:inherit;font-size:14px}
-.ask-box input:focus{outline:2px solid #c7d0fe;border-color:var(--brand)}
-.qbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left;font-size:13px;color:#334155;display:block;width:100%}
-.qbtn:hover,.qbtn.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
-.answer{border:1px solid #c7d0fe;background:#f8f9ff;border-radius:12px;padding:16px}
-.locknote{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);margin-top:10px}
-.splitbar{display:flex;height:46px;border-radius:10px;overflow:hidden;font-size:12.5px;font-weight:600;color:#fff}
-.splitbar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px}
-.tabs{display:inline-flex;background:#eef2f7;border-radius:10px;padding:3px;gap:2px}
-.tabs button{border:none;background:none;padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:#475569}
-.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#334155;margin-top:6px}
+.ask-box input{flex:1;min-width:0;border:1px solid var(--line2);border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;background:#fff}
+.ask-box input:focus{outline:2px solid #cfe0db;border-color:var(--accent)}
+.upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.answers{border-top:1px solid var(--line)}
+.ans{padding:18px 0;border-bottom:1px solid var(--line)}
+.ans .aq{font-weight:600;font-size:15px}
+.ans .src{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.ans .aa{font-size:15px;color:#2b3036}
+.ans .bars{margin-top:10px;max-width:560px}
+.empty{color:var(--muted);padding:22px 0;font-size:14.5px}
+
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#3d434b;margin-top:8px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.opt-card{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
-.opt-card.on{border-color:var(--brand);background:#f8f9ff}
-.progress{height:10px;background:#eef2f7;border-radius:6px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:width .2s}
-.log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#334155;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:96px}
-.log div{padding:2px 0}
-.check{display:flex;align-items:center;gap:8px;padding:6px 0}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;z-index:50}
-.foot-note{font-size:11.5px;color:var(--muted);margin-top:10px}
 .svg{width:100%;height:auto;display:block}
-.sel{border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font:inherit;background:#fff}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px 14px}
 ul.clean{margin:6px 0 0;padding-left:18px}
 ul.clean li{margin:3px 0}
-.meter{height:8px;background:#eef2f7;border-radius:6px;overflow:hidden;margin-top:6px}
-.meter div{height:100%}
-/* ---- v2: new panels ---- */
-.exlbl{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;background:#fef3c7;color:#92400e;white-space:nowrap}
-.panel-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.panel-h h2{margin:0}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 14px}
-.mini .stat{background:#f8fafc}
-.note{background:#f8f9ff;border:1px solid #c7d0fe;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#334155;margin-top:10px}
-.note b{color:var(--ink)}
-.setup{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
-.setup .s{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.setup .s .k{font-size:11.5px;color:var(--muted)}
-.setup .s .v{font-weight:600;font-size:13px;margin-top:2px}
-.tblwrap{overflow-x:auto;max-width:100%}
-.pos{color:#15803d;font-weight:700}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.jump{font-size:12.5px}
-.cards2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-@media (max-width:1100px){.cards2{grid-template-columns:minmax(0,1fr)}}
-.cards2>*{min-width:0}
-
-/* ---- v2: responsive ---- */
-@media (max-width:1100px) and (min-width:601px){.mini.g4m{grid-template-columns:1fr 1fr !important}}
-@media (max-width:600px){
-  .cmptbl th[style]{width:auto !important}
-  .cmptbl th,.cmptbl td{padding:6px 4px;font-size:11.5px;overflow-wrap:anywhere}
-  .cmptbl .meter{display:none}
-  .cmptbl b{width:auto !important}
-  .cmptbl .tag{font-size:10px;padding:1px 6px}
-}
-.pk-mobile{display:none}
-@media (max-width:600px){.pk-mobile{display:block} #passkPanel .cards2 > div > .tblwrap:not(.pk-mobile){display:none}}
-@media (max-width:600px){.pk-mobile th,.pk-mobile td{padding-left:5px;padding-right:5px;white-space:normal} .hacktbl th,.hacktbl td{padding-left:4px;padding-right:4px}.hacktbl th{letter-spacing:0}}
-.hintscroll{display:none}
-@media (max-width:600px){.hintscroll{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}}
-@media (max-width:600px){.skillgrid{grid-template-columns:1fr !important}}
-.layout,.main,.card,.grid>*,.stats>*,.mini>*,.setup>*{min-width:0}
+.pos{color:#1f6b45;font-weight:600}
+.headline{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.headline .v{font-size:44px;font-weight:650;letter-spacing:-1.5px;line-height:1.05;color:var(--accent);font-variant-numeric:tabular-nums}
+.headline .t{font-size:18px;max-width:560px;line-height:1.35}
+.confirm{margin-top:12px;font-size:14px;color:#1f6b45}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;padding-top:22px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:8px;font-size:13.5px;display:none;z-index:50}
+.foot-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.opt-card{border:1px solid var(--line2);border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+.opt-card.on{border-color:var(--accent);background:var(--accent-soft)}
+.progress{height:8px;background:#eeeeea;border-radius:6px;overflow:hidden}
+.progress div{height:100%;background:var(--accent);width:0;transition:width .2s}
+.log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#3d434b;background:#fbfbf9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:80px}
+.log div{padding:2px 0}
+.setup{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;margin-top:4px}
+.setup .s .k{font-size:12.5px;color:var(--muted)}
+.setup .s .v{font-size:13.5px}
+.skillgrid{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 16px;align-items:center}
+.split{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#eeeeea;margin:6px 0 8px}
+.layout,.main,.grid>*,.dslist>*,.comps>*,.bigs>*,.previews>*,.compick>*,.dgrid>*{min-width:0}
 img,svg{max-width:100%}
-.sel{max-width:100%}
+
 @media (max-width:1100px){
-  .side{width:220px;flex-basis:220px}
-  .g3{grid-template-columns:1fr 1fr}
-  .setup{grid-template-columns:1fr 1fr}
+  .main{padding:26px 32px 48px}
+  .dslist{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .layout{flex-direction:column}
-  .side{width:100%;flex:none;flex-direction:row;flex-wrap:wrap;gap:6px;padding:10px 12px}
-  .side .label{display:none}
-  .side .current{margin-top:0;margin-left:auto;padding:6px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .side .current b{margin:0;display:inline}
-  .step{width:auto;padding:7px 10px}
-  .step .opt{display:none}
-  .main{padding:18px 16px 32px;max-width:100%;width:100%}
-  .g2,.g3,.grid[style]{grid-template-columns:1fr !important}
-  .stats[style]{grid-template-columns:repeat(3,1fr) !important}
-  .between{flex-wrap:wrap}
-  .topbar{padding:0 16px}
+  .side{width:100%;flex:none;flex-direction:row;flex-wrap:wrap;gap:4px;padding:10px 14px;border-right:none;border-bottom:1px solid var(--line)}
+  .side .label,.side .current{display:none}
+  .step{width:auto;padding:6px 10px;font-size:14px}
+  .main{padding:22px 20px 40px;max-width:100%;width:100%}
+  .topbar{padding:0 20px}
+  .buyer{display:none}
+  .comps,.compick{grid-template-columns:1fr}
+  .comp{border-right:none;margin-right:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .comp:last-child{border-bottom:none}
+  .dgrid{grid-template-columns:1fr}
+  .pagehead{flex-wrap:wrap}
 }
-@media (max-width:600px){
-  .topbar{height:auto;min-height:52px;padding:8px 12px;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){
+  .topbar{height:auto;min-height:54px;padding:10px 14px;gap:6px;flex-wrap:wrap}
   .logo small{display:none}
-  .topright{gap:8px;flex-wrap:wrap}
-  .buyer{font-size:0;gap:0}
-  .demo-pill{font-size:11px;padding:3px 9px}
-  .side{padding:8px 10px;gap:4px}
-  .side .current{display:none}
-  .step{font-size:12.5px;padding:6px 9px;gap:6px}
-  .step .num{width:18px;height:18px;flex-basis:18px;font-size:10px}
-  .main{padding:14px 12px 28px}
-  h1{font-size:21px}
-  .card{padding:14px}
-  .stats,.g4,.stats[style]{grid-template-columns:1fr 1fr !important}
-  .mini, .mini[style]{grid-template-columns:1fr !important}
-  .setup{grid-template-columns:1fr}
-  .cards2{grid-template-columns:1fr}
-  .stat .v{font-size:21px}
-  .bars .b{grid-template-columns:minmax(0,120px) 1fr 44px;gap:8px}
+  .main{padding:18px 14px 32px}
+  h1{font-size:24px}
+  .dslist,.bigs,.previews{grid-template-columns:1fr}
+  .big .v,.headline .v{font-size:38px}
+  .lead{font-size:19px}
+  .bars .b,.scorebars .b{grid-template-columns:minmax(0,120px) 1fr 50px;gap:8px}
   .picker{white-space:normal;max-width:100%}
-  .picker .sel{max-width:100%}
-  .pager{flex-wrap:wrap;gap:10px}
-  .pager .btn{font-size:12.5px;padding:7px 10px}
-  th,td{padding:7px 6px}
-  table{font-size:12.5px}
-  .kv{grid-template-columns:auto 1fr !important}
-  .kv dt{white-space:normal}
-  .splitbar{font-size:11px;height:auto;min-height:46px}
+  .pager{flex-wrap:wrap}
+  th,td{padding:9px 7px}
+  table{font-size:13px}
+  .skillgrid{grid-template-columns:1fr !important}
+  .setup{grid-template-columns:1fr}
+  .headright{justify-content:flex-start}
   .ask-box{flex-wrap:wrap}
-  .ask-box input{min-width:0}
-  .donutwrap{flex-wrap:wrap !important}
+  .ask-box input{flex-basis:100%}
+  .plain{padding:2px 4px}
+  .cmptbl th,.cmptbl td{padding:8px 6px;overflow-wrap:anywhere}
+}
+
+.cmptbl col.lblcol{width:200px}
+.cmptbl td,.cmptbl th{overflow-wrap:normal;word-break:normal}
+@media (max-width:640px){
+  .cmptbl{min-width:560px}
+  .cmptbl col.lblcol{width:130px}
+  .cmptbl td,.cmptbl th{overflow-wrap:break-word}
+  .scrollhint{display:block}
+}
+.scrollhint{display:none;font-size:12.5px;color:var(--muted);margin:6px 2px 0}
+.cmpcards{display:none}
+@media (max-width:640px){
+  .cmpcards{display:grid;gap:14px}
+  .cmptbl{display:none}
+  .plain:has(.cmptbl){border:none;padding:0;background:none}
+  .cmpcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .cmpcard h3{font-size:16px}
+  .cmpcard .kv{margin-top:10px}
+  .cmpcard .kv dt,.cmpcard .kv dd{padding:7px 0;border-top:1px solid #f0f0ec}
 }
 </style>
 </head>
@@ -222,7 +269,7 @@ img,svg{max-width:100%}
   <div class="logo"><div class="mark">V</div>Valcedia<small>Buyer platform · demo</small></div>
   <div class="topright">
     <span class="demo-pill">Example data only · fictional companies</span>
-    <div class="buyer"><div class="avatar">AL</div>Signed in as: Example AI Lab (demo buyer)</div>
+    <div class="buyer">Signed in as: Example AI Lab (demo buyer)</div>
   </div>
 </div>
 <div class="layout">
@@ -391,62 +438,112 @@ const ALL = [...C.auto, ...C.code, ...C.erp];
 const byId = id => ALL.find(d => d.id === id);
 const MODELS = ['Frontier model A','Frontier model B','Open model (large)','Open model (small)'];
 
+/* =====================================================================
+   v3: simplified layout. All numbers are invented example data.
+   Components per company are example groupings of what each company offers.
+===================================================================== */
+const COMPONENTS = {
+  apex: [
+    {id:'sim', name:'Simulation runs', desc:'Vehicle dynamics and ride simulations', size:'48,200 runs'},
+    {id:'rig', name:'Rig test reports', desc:'Suspension rig tests and durability logs', size:'3,150 tests'},
+    {id:'cad', name:'CAD models', desc:'Suspension sub-assemblies', size:'1,260 models'}
+  ],
+  nord: [
+    {id:'bench', name:'Test-bench recordings', desc:'Motor and inverter bench tests', size:'21,000 recordings'},
+    {id:'thermal', name:'Thermal simulations', desc:'Motor and inverter heat models', size:''},
+    {id:'faults', name:'Fault logs', desc:'Protection trips and warnings', size:'6,400 logs'}
+  ],
+  forge: [
+    {id:'bugs', name:'Bug-fix repositories', desc:'Resolved bug reports with their patches', size:'36,500 resolved issues'},
+    {id:'review', name:'Code review threads', desc:'Review comments and how they were applied', size:'112,000 comments'},
+    {id:'ci', name:'CI failure logs', desc:'Failed builds and test runs', size:''}
+  ],
+  ledger: [
+    {id:'otc', name:'Order-to-cash records', desc:'Orders, invoices and payments', size:''},
+    {id:'p2p', name:'Procure-to-pay records', desc:'Purchase orders, receipts and supplier invoices', size:''},
+    {id:'wf', name:'Workflow and exception logs', desc:'Approval chains and manual exception steps', size:'84,000 workflow cases'}
+  ],
+  dist: [
+    {id:'inv', name:'Inventory workflows', desc:'Stock levels, shortages and re-planning', size:''},
+    {id:'price', name:'Pricing workflows', desc:'Price changes and approvals', size:''},
+    {id:'ret', name:'Returns workflows', desc:'Returns with operator action traces', size:''}
+  ]
+};
+// Which component each prepared question belongs to (null = whole dataset)
+const QCOMP = {
+  apex:['cad','sim','rig',null],
+  nord:['faults','bench'],
+  forge:['bugs',null,'bugs'],
+  ledger:['otc','wf','wf'],
+  dist:['ret']
+};
+// Extra example questions per component, so each part can be asked about.
+const EXTRA_Q = {
+  apex: {
+    rig:[{q:'How many rig tests ended before the planned number of cycles?', a:'About 410 rig tests (13%) stopped early, mostly because of damper seal leaks.'}],
+    cad:[{q:'Which CAD models have missing material data?', a:'6% of CAD models have no material assigned. These are flagged in the metadata.'}]
+  },
+  nord: {
+    thermal:[{q:'How many thermal simulations include a blocked cooling path?', a:'About 8% of thermal simulation cases include a partly blocked cooling path.'}],
+    bench:[{q:'What share of bench recordings cover the full speed range?', a:'71% of bench recordings sweep the full speed range from standstill to maximum rpm.'}]
+  },
+  forge: {
+    review:[{q:'What share of review threads end with the requested change applied?', a:'68% of review threads end with the requested change applied in a later commit.'}],
+    ci:[{q:'What share of CI failures are flaky tests?', a:'About 23% of CI failures are flaky tests that pass when re-run without a code change.'}]
+  },
+  ledger: {
+    p2p:[{q:'What share of supplier invoices fail the three-way match?', a:'14% of supplier invoices fail the three-way match between order, receipt and invoice.'}],
+    otc:[{q:'How many orders were changed after they were confirmed?', a:'About 7% of orders were changed at least once after confirmation.'}]
+  },
+  dist: {
+    inv:[{q:'How often does stock run out before a reorder arrives?', a:'Stock ran out before the reorder arrived in about 6% of replenishment cycles.'}],
+    price:[{q:'What share of price changes needed manager approval?', a:'22% of price changes needed manager approval, mostly discounts above 15%.'}]
+  }
+};
+const compsOf = d => COMPONENTS[d.id];
+const compName = (d, cid) => { const c = compsOf(d).find(x=>x.id===cid); return c ? c.name : 'Whole dataset'; };
+function questionsOf(d){
+  const base = d.questions.map((q,i)=>({q:q.q, a:q.a, chart:q.chart, comp:(QCOMP[d.id]||[])[i] || null}));
+  const extra = [];
+  Object.entries(EXTRA_Q[d.id]||{}).forEach(([cid,qs])=>qs.forEach(x=>extra.push({q:x.q, a:x.a, chart:null, comp:cid})));
+  return [...base, ...extra];
+}
+const bestScore = d => { const o=MODELS.map((m,i)=>d.bench.skills.map(s=>s[1+i]).reduce((a,b)=>a+b,0)/d.bench.skills.length); return Math.max(...o); };
+const modelScores = d => MODELS.map((m,i)=>[m, +(d.bench.skills.map(s=>s[1+i]).reduce((a,b)=>a+b,0)/d.bench.skills.length).toFixed(1)]);
+const privGain = d => +(d.train.priv[2]-d.train.priv[1]).toFixed(1);
+const pubGain = d => +(d.train.pub[2]-d.train.pub[1]).toFixed(1);
+
 const STEPS = [
   {id:'catalogue', n:1, label:'Catalogue'},
   {id:'overview', n:2, label:'Dataset overview'},
   {id:'ask', n:3, label:'Ask the dataset'},
   {id:'benchmark', n:4, label:'Private benchmark'},
   {id:'training', n:5, label:'Training proof'},
-  {id:'eval', n:6, label:'Run your own eval'},
-  {id:'compare', n:7, label:'Compare datasets', opt:true},
-  {id:'deal', n:8, label:'Deal room'}
+  {id:'eval', n:6, label:'Public benchmarks'},
+  {id:'compare', n:7, label:'Compare datasets', opt:true}
 ];
 
 const state = {
   screen:'catalogue', ds:'apex', cap:'All',
-  answers:{}, asked:{},
-  evalChoice:'valcedia', evalBench:'Private benchmark (this company)', evalUploaded:false, evalState:'idle', evalPct:0,
+  parts:{},          // dsId -> array of picked component ids (ask screen)
+  results:{},        // dsId -> [{q, a, chart, comp, scope:[ids], note}]
+  open:{},           // details keys that are open
+  evalChoice:'valcedia', evalBench:'Private benchmark (this company)', evalUploaded:false, evalState:'idle', evalPct:0, evalLog:null,
   compare:['apex','ledger','forge'],
-  excl:'non', requested:false
+  requested:{}
 };
-const audit = [
-  {t:'10:02', a:'Opened dataset overview', d:'Example Co – Automotive'},
-  {t:'10:05', a:'Viewed aggregate distributions', d:'Topics, difficulty, formats, time range'},
-];
+const audit = [];
 function logAudit(a,d){ const now=new Date(); audit.push({t:now.toTimeString().slice(0,5), a, d}); }
 
 /* ---------------- helpers ---------------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const tag = d => '<span class="tag '+d.tag+'">'+esc(d.domain)+'</span>';
-function ring(v, color){
-  color = color || '#3b4bd8';
-  const r=24, c=2*Math.PI*r, off=c*(1-v/100);
-  return '<svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="'+r+'" fill="none" stroke="#e8ecf5" stroke-width="6"/>'+
-    '<circle cx="29" cy="29" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 29 29)"/>'+
-    '<text x="29" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">'+v+'</text></svg>';
-}
 function hbars(obj, opt){
   opt = opt || {};
   const max = opt.max || Math.max(...Object.values(obj));
   const unit = opt.unit || '';
-  return '<div class="bars">' + Object.entries(obj).map(([k,v]) =>
-    '<div class="b"><div class="lbl" title="'+esc(k)+'">'+esc(k)+'</div><div class="track"><div class="fill" style="width:'+(v/max*100).toFixed(1)+'%;background:'+(opt.color||'#3b4bd8')+'"></div></div><div class="val">'+(typeof v==='number' && !Number.isInteger(v)? v.toFixed(1): v.toLocaleString())+(unit==='%'?'%':'')+'</div></div>'
+  return '<div class="bars'+(opt.cls?' '+opt.cls:'')+'">' + Object.entries(obj).map(([k,v],i) =>
+    '<div class="b'+(opt.best===k?' best':'')+'"><div class="lbl" title="'+esc(k)+'">'+esc(k)+'</div><div class="track"><div class="fill" style="width:'+(v/max*100).toFixed(1)+'%'+(opt.color?';background:'+opt.color:'')+'"></div></div><div class="val">'+(typeof v==='number' && !Number.isInteger(v)? v.toFixed(1): v.toLocaleString())+(unit==='%'?'%':'')+'</div></div>'
   ).join('') + '</div>' + (unit && unit!=='%' ? '<div class="foot-note">Unit: '+esc(unit)+'</div>' : '');
-}
-function donut(parts){
-  // parts: [{label, value, color}]
-  const total = parts.reduce((s,p)=>s+p.value,0);
-  let a0 = -Math.PI/2; const cx=80, cy=80, R=70, r=44; let paths='';
-  parts.forEach(p=>{
-    const a1 = a0 + 2*Math.PI*p.value/total;
-    const large = (a1-a0) > Math.PI ? 1 : 0;
-    const x0=cx+R*Math.cos(a0), y0=cy+R*Math.sin(a0), x1=cx+R*Math.cos(a1), y1=cy+R*Math.sin(a1);
-    const xi1=cx+r*Math.cos(a1), yi1=cy+r*Math.sin(a1), xi0=cx+r*Math.cos(a0), yi0=cy+r*Math.sin(a0);
-    paths += '<path d="M'+x0+' '+y0+' A'+R+' '+R+' 0 '+large+' 1 '+x1+' '+y1+' L'+xi1+' '+yi1+' A'+r+' '+r+' 0 '+large+' 0 '+xi0+' '+yi0+' Z" fill="'+p.color+'"/>';
-    a0 = a1;
-  });
-  return '<div class="donutwrap" style="display:flex;align-items:center;gap:16px"><svg viewBox="0 0 160 160" style="width:150px;flex:0 0 150px">'+paths+'<text x="80" y="78" text-anchor="middle" font-size="13" fill="#5b6b82">whole</text><text x="80" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">dataset</text></svg>'+
-    '<div>'+parts.map(p=>'<div style="margin:5px 0;font-size:12.5px"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:'+p.color+';margin-right:7px"></i>'+esc(p.label)+' <b>'+p.value+'%</b></div>').join('')+'</div></div>';
 }
 function lineChart(vals, opt){
   opt = opt||{};
@@ -455,73 +552,73 @@ function lineChart(vals, opt){
   const x = i => pl + i*(W-pl-pr)/(vals.length-1);
   const y = v => pt + (ymax-v)/(ymax-ymin)*(H-pt-pb);
   let g='';
-  for(let k=0;k<=4;k++){ const v=ymin+(ymax-ymin)*k/4; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8ecf5"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+Math.round(v)+'%</text>'; }
+  for(let k=0;k<=4;k++){ const v=ymin+(ymax-ymin)*k/4; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eceee9"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#646b75">'+Math.round(v)+'%</text>'; }
   const pts = vals.map((v,i)=>x(i)+','+y(v)).join(' ');
-  const dots = vals.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="#3b4bd8"/>').join('');
-  const xl = '<text x="'+pl+'" y="'+(H-10)+'" font-size="11" fill="#5b6b82">Start</text><text x="'+(W-pr)+'" y="'+(H-10)+'" text-anchor="end" font-size="11" fill="#5b6b82">End of training</text><text x="'+((pl+W-pr)/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#5b6b82">Training steps →</text>';
-  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'<polyline points="'+pts+'" fill="none" stroke="#3b4bd8" stroke-width="2.5"/>'+dots+xl+'</svg>';
+  const dots = vals.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="#1f4f46"/>').join('');
+  const xl = '<text x="'+pl+'" y="'+(H-10)+'" font-size="11" fill="#646b75">Start</text><text x="'+(W-pr)+'" y="'+(H-10)+'" text-anchor="end" font-size="11" fill="#646b75">End of training</text>';
+  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'<polyline points="'+pts+'" fill="none" stroke="#1f4f46" stroke-width="2.5"/>'+dots+xl+'</svg>';
 }
+const SETUP_COLORS = ['#b8bdb8','#8aa39b','#1f4f46'];
 function groupedBars(groups, series, opt){
-  // groups: labels; series: [{name,color,values,ci}]
   opt = opt||{};
-  const W=opt.W||640, H=300, pl=46, pr=14, pt=26, pb=58;
+  const W=opt.W||640, H=310, pl=46, pr=14, pt=26, pb=58;
   const ymax=100;
   const y = v => pt + (ymax-v)/ymax*(H-pt-pb);
   const gw = (W-pl-pr)/groups.length;
-  const n = series.length, bw = Math.min(46, (gw*0.7)/n);
+  const n = series.length, bw = Math.min(52, (gw*0.62)/n);
   let g='';
-  for(let k=0;k<=5;k++){ const v=k*20; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8ecf5"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+v+'%</text>'; }
+  for(let k=0;k<=5;k++){ const v=k*20; g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eceee9"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#646b75">'+v+'%</text>'; }
   groups.forEach((gl,gi)=>{
     const cx = pl + gw*gi + gw/2;
-    const start = cx - (n*bw + (n-1)*8)/2;
+    const start = cx - (n*bw + (n-1)*10)/2;
     series.forEach((s,si)=>{
-      const v = s.values[gi]; const bx = start + si*(bw+8);
-      g += '<rect x="'+bx+'" y="'+y(v)+'" width="'+bw+'" height="'+(y(0)-y(v))+'" rx="4" fill="'+s.color+'"/>';
-      if(s.ci){ const ci=s.ci[gi]; const mx=bx+bw/2;
-        g += '<line x1="'+mx+'" x2="'+mx+'" y1="'+y(v+ci)+'" y2="'+y(v-ci)+'" stroke="#0f172a" stroke-width="1.5"/>'+
-             '<line x1="'+(mx-5)+'" x2="'+(mx+5)+'" y1="'+y(v+ci)+'" y2="'+y(v+ci)+'" stroke="#0f172a" stroke-width="1.5"/>'+
-             '<line x1="'+(mx-5)+'" x2="'+(mx+5)+'" y1="'+y(v-ci)+'" y2="'+y(v-ci)+'" stroke="#0f172a" stroke-width="1.5"/>';
-        g += '<text x="'+mx+'" y="'+(y(v+ci)-6)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">'+v.toFixed(1)+'</text>';
+      const v = s.values[gi]; const bx = start + si*(bw+10);
+      g += '<rect x="'+bx+'" y="'+y(v)+'" width="'+bw+'" height="'+(y(0)-y(v))+'" rx="3" fill="'+s.color+'"/>';
+      const mx=bx+bw/2;
+      if(s.ci){ const ci=s.ci[gi];
+        g += '<line x1="'+mx+'" x2="'+mx+'" y1="'+y(v+ci)+'" y2="'+y(v-ci)+'" stroke="#1b1f24" stroke-width="1.3"/>'+
+             '<line x1="'+(mx-5)+'" x2="'+(mx+5)+'" y1="'+y(v+ci)+'" y2="'+y(v+ci)+'" stroke="#1b1f24" stroke-width="1.3"/>'+
+             '<line x1="'+(mx-5)+'" x2="'+(mx+5)+'" y1="'+y(v-ci)+'" y2="'+y(v-ci)+'" stroke="#1b1f24" stroke-width="1.3"/>';
+        g += '<text x="'+mx+'" y="'+(y(v+ci)-6)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#1b1f24">'+v.toFixed(1)+'</text>';
       } else {
-        g += '<text x="'+(bx+bw/2)+'" y="'+(y(v)-6)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">'+v.toFixed(1)+'</text>';
+        g += '<text x="'+mx+'" y="'+(y(v)-6)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#1b1f24">'+v.toFixed(1)+'</text>';
       }
     });
-    gl.split('|').forEach((line,li)=>{ g += '<text x="'+cx+'" y="'+(H-pb+20+li*15)+'" text-anchor="middle" font-size="12" fill="#334155">'+esc(line)+'</text>'; });
+    gl.split('|').forEach((line,li)=>{ g += '<text x="'+cx+'" y="'+(H-pb+20+li*16)+'" text-anchor="middle" font-size="12.5" fill="#3d434b">'+esc(line)+'</text>'; });
   });
-  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>';
+  return '<svg class="svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scores by training setup, example data">'+g+'</svg>';
 }
 function difficultyChart(p){
   const bins = [
-    {l:'Never solved|by reference models', v:p.never, c:'#94a3b8'},
-    {l:'Solved rarely|(1–25%)', v:p.low, c:'#fbbf24'},
-    {l:'Learnable middle|(26–75%)', v:p.mid, c:'#0f9d8a'},
-    {l:'Solved often|(76–99%)', v:p.high, c:'#fbbf24'},
-    {l:'Always solved', v:p.tooEasy, c:'#cbd5e1'}
+    {l:'Never solved|by reference models', v:p.never, c:'#b8bdb8'},
+    {l:'Solved rarely|(1–25%)', v:p.low, c:'#d9c59a'},
+    {l:'Learnable middle|(26–75%)', v:p.mid, c:'#1f4f46'},
+    {l:'Solved often|(76–99%)', v:p.high, c:'#d9c59a'},
+    {l:'Always solved', v:p.tooEasy, c:'#d6d6cf'}
   ];
   const W=560,H=250,pl=40,pr=12,pt=22,pb=54;
   const max = Math.max(...bins.map(b=>b.v), 10)*1.2;
   const bw=(W-pl-pr)/bins.length;
   let g='';
-  for(let k=0;k<=3;k++){ const v=max*k/3; const yy=pt+(max-v)/max*(H-pt-pb); g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e8ecf5"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+Math.round(v)+'%</text>'; }
+  for(let k=0;k<=3;k++){ const v=max*k/3; const yy=pt+(max-v)/max*(H-pt-pb); g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#eceee9"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#646b75">'+Math.round(v)+'%</text>'; }
   bins.forEach((b,i)=>{
     const x=pl+bw*i+bw*0.2, w=bw*0.6;
     const yy=pt+(max-b.v)/max*(H-pt-pb);
-    g+='<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+(pt+H-pt-pb-yy)+'" rx="4" fill="'+b.c+'"/>';
-    g+='<text x="'+(x+w/2)+'" y="'+(yy-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">'+b.v+'%</text>';
-    b.l.split('|').forEach((line,li)=>{ g+='<text x="'+(x+w/2)+'" y="'+(H-pb+20+li*15)+'" text-anchor="middle" font-size="11.5" fill="#334155">'+esc(line)+'</text>'; });
+    g+='<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+(pt+H-pt-pb-yy)+'" rx="3" fill="'+b.c+'"/>';
+    g+='<text x="'+(x+w/2)+'" y="'+(yy-6)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#1b1f24">'+b.v+'%</text>';
+    b.l.split('|').forEach((line,li)=>{ g+='<text x="'+(x+w/2)+'" y="'+(H-pb+20+li*15)+'" text-anchor="middle" font-size="11.5" fill="#3d434b">'+esc(line)+'</text>'; });
   });
   return '<svg class="svg" viewBox="0 0 '+W+' '+H+'">'+g+'</svg>';
 }
 function skillChart(d){
   const skills = d.bench.skills;
-  const colors = ['#3b4bd8','#6d7cf5','#0f9d8a','#94a3b8'];
-  const rowH = 34 + MODELS.length*0; 
-  let html = '<div class="skillgrid" style="display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 14px;align-items:center">';
+  const colors = ['#1f4f46','#5f857b','#9db5ad','#cfd6d2'];
+  let html = '<div class="skillgrid">';
   skills.forEach(s=>{
-    html += '<div style="font-size:12.5px;color:#334155;padding:6px 0;border-top:1px solid #eef2f7">'+esc(s[0])+'</div><div style="padding:6px 0;border-top:1px solid #eef2f7">';
+    html += '<div style="font-size:13px;color:#3d434b;padding:6px 0;border-top:1px solid #f0f0ec">'+esc(s[0])+'</div><div style="padding:6px 0;border-top:1px solid #f0f0ec">';
     for(let m=0;m<4;m++){
       const v=s[1+m];
-      html += '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><div style="flex:1;background:#eef2f7;border-radius:4px;height:8px"><div style="width:'+v+'%;height:100%;border-radius:4px;background:'+colors[m]+'"></div></div><span style="width:34px;font-size:11px;color:#475569;text-align:right">'+v+'%</span></div>';
+      html += '<div style="display:flex;align-items:center;gap:6px;margin:2px 0"><div style="flex:1;background:#eeeeea;border-radius:3px;height:7px"><div style="width:'+v+'%;height:100%;border-radius:3px;background:'+colors[m]+'"></div></div><span style="width:34px;font-size:11.5px;color:#646b75;text-align:right">'+v+'%</span></div>';
     }
     html += '</div>';
   });
@@ -529,32 +626,33 @@ function skillChart(d){
   return html;
 }
 function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display='none', 3500); }
-function banner(){ return '<div class="banner"><span>⚠</span><span><b>Example data.</b> Every number, company and model result on this screen is invented for this demo. All companies are fictional. Nothing here comes from a real dataset.</span></div>'; }
+function banner(){ return '<div class="banner"><b>Example data.</b> Every number, company and model result here is invented for this demo. All companies are fictional.</div>'; }
 function dsPicker(label){
-  return '<label class="small muted">'+label+' </label><select class="sel" onchange="pickDs(this.value)">'+ALL.map(d=>'<option value="'+d.id+'"'+(d.id===state.ds?' selected':'')+'>'+esc(d.name)+' · '+esc(d.domain)+'</option>').join('')+'</select>';
+  return '<label class="small muted">'+label+' </label><select class="sel" aria-label="Company" onchange="pickDs(this.value)">'+ALL.map(d=>'<option value="'+d.id+'"'+(d.id===state.ds?' selected':'')+'>'+esc(d.name)+' · '+esc(d.domain)+'</option>').join('')+'</select>';
 }
-function head(title, sub, extra){
-  return banner() + '<div class="between" style="align-items:flex-start"><div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+(extra||'')+'</div>';
+function head(title, sub, extra, meta){
+  return banner() + '<div class="pagehead"><div><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+(meta?'<div class="meta">'+meta+'</div>':'')+'</div>'+(extra?'<div class="headright">'+extra+'</div>':'')+'</div>';
+}
+function details(key, hint, groups){
+  return '<details class="details" data-key="'+key+'"'+(state.open[key]?' open':'')+' ontoggle="state.open[\''+key+'\']=this.open"><summary>Details'+(hint?'<span class="hint">'+hint+'</span>':'')+'</summary><div class="dgroups">'+
+    groups.filter(Boolean).map(g=>'<div class="dgroup"><h3>'+g[0]+'</h3>'+g[1]+'</div>').join('')+'</div></details>';
 }
 function pager(){
   const i = STEPS.findIndex(s=>s.id===state.screen);
   const prev = STEPS[i-1], next = STEPS[i+1];
-  return '<div class="pager"><div>'+(prev?'<button class="btn" onclick="go(\''+prev.id+'\')">← '+prev.n+'. '+prev.label+'</button>':'')+'</div>'+
+  return '<div class="pager"><div>'+(prev?'<button class="btn" onclick="go(\''+prev.id+'\')">← '+prev.label+'</button>':'')+'</div>'+
     '<div class="small muted">Step '+(i+1)+' of '+STEPS.length+'</div>'+
-    '<div>'+(next?'<button class="btn primary" onclick="go(\''+next.id+'\')">'+next.n+'. '+next.label+' →</button>':'<button class="btn" onclick="go(\'catalogue\')">Back to catalogue</button>')+'</div></div>';
+    '<div>'+(next?'<button class="btn primary" onclick="go(\''+next.id+'\')">'+next.label+' →</button>':'<button class="btn" onclick="go(\'catalogue\')">Back to catalogue</button>')+'</div></div>';
 }
 function nav(){
   document.getElementById('nav').innerHTML = '<div class="label">Buyer flow</div>' + STEPS.map(s=>
     '<button class="step'+(s.id===state.screen?' active':'')+'" onclick="go(\''+s.id+'\')"><span class="num">'+s.n+'</span>'+s.label+(s.opt?'<span class="opt">optional</span>':'')+'</button>').join('') +
-    '<div class="current"><span class="muted" style="color:#7c8aa8">Currently evaluating</span><b>'+esc(byId(state.ds).name)+'</b><span style="color:#aab6d3">'+esc(byId(state.ds).domain)+' · one company at a time</span></div>';
+    '<div class="current">Currently evaluating<b>'+esc(byId(state.ds).name)+'</b>'+esc(byId(state.ds).domain)+' · one company at a time</div>';
 }
 
-
-/* ---------------- v2 additions (all numbers are invented example data) ---------------- */
-const EXL = '<span class="exlbl">Example data</span>';
+/* ---------------- v2 panels, reused inside Details ---------------- */
 const KS = [1,2,4,8,16];
-const SETUP_NAMES = ['Base model (no training)','Trained on public tasks','Trained on this company\'s slice'];
-const SETUP_COLORS = ['#94a3b8','#0f9d8a','#3b4bd8'];
+const SETUP_NAMES = ['Base model (no training)','Trained on public tasks','Trained on this company\'s data'];
 function passkChart(d){
   const series = [d.passk.base, d.passk.pub, d.passk.slice];
   const W=560,H=290,pl=46,pr=58,pt=22,pb=50;
@@ -565,10 +663,9 @@ function passkChart(d){
   const y = v => pt + (ymax-v)/(ymax-ymin)*(H-pt-pb);
   let g='';
   const step = (ymax-ymin) > 50 ? 20 : 10;
-  for(let v=ymin; v<=ymax; v+=step){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e8ecf5"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#5b6b82">'+v+'%</text>'; }
-  KS.forEach((k,i)=>{ g+='<text x="'+x(i)+'" y="'+(H-pb+20)+'" text-anchor="middle" font-size="12" fill="#334155">'+k+'</text>'; });
-  g+='<text x="'+((pl+W-pr)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11.5" fill="#5b6b82">k = attempts per task (log scale)</text>';
-  // spread end labels so they don't overlap
+  for(let v=ymin; v<=ymax; v+=step){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#eceee9"/><text x="'+(pl-8)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#646b75">'+v+'%</text>'; }
+  KS.forEach((k,i)=>{ g+='<text x="'+x(i)+'" y="'+(H-pb+20)+'" text-anchor="middle" font-size="12" fill="#3d434b">'+k+'</text>'; });
+  g+='<text x="'+((pl+W-pr)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11.5" fill="#646b75">k = attempts per task (log scale)</text>';
   const ends = series.map((s,si)=>({si, yy:y(s[s.length-1])})).sort((a,b)=>a.yy-b.yy);
   for(let i=1;i<ends.length;i++){ if(ends[i].yy - ends[i-1].yy < 14) ends[i].yy = ends[i-1].yy + 14; }
   series.forEach((s,si)=>{
@@ -576,341 +673,377 @@ function passkChart(d){
     g += '<polyline points="'+pts+'" fill="none" stroke="'+SETUP_COLORS[si]+'" stroke-width="'+(si===2?3:2.2)+'"'+(si===0?' stroke-dasharray="5 4"':'')+'/>';
     g += s.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(si===2?4:3.2)+'" fill="'+SETUP_COLORS[si]+'" stroke="#fff" stroke-width="1.2"/>').join('');
     const e = ends.find(o=>o.si===si);
-    g += '<text x="'+(W-pr+8)+'" y="'+(e.yy+4)+'" font-size="11.5" font-weight="700" fill="'+SETUP_COLORS[si]+'">'+s[s.length-1].toFixed(1)+'</text>';
+    g += '<text x="'+(W-pr+8)+'" y="'+(e.yy+4)+'" font-size="11.5" font-weight="600" fill="'+SETUP_COLORS[si]+'">'+s[s.length-1].toFixed(1)+'</text>';
   });
   return '<svg class="svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="pass@k curves, example data">'+g+'</svg>';
 }
 function flawBars(obj){
-  const max = 6;
   return '<div class="bars">' + Object.entries(obj).map(([k,v]) =>
-    '<div class="b"><div class="lbl">'+esc(k)+'</div><div class="track"><div class="fill" style="width:'+(v/max*100).toFixed(1)+'%;background:#d97706"></div></div><div class="val">'+v.toFixed(1)+'%</div></div>'
+    '<div class="b"><div class="lbl">'+esc(k)+'</div><div class="track"><div class="fill" style="width:'+(v/6*100).toFixed(1)+'%;background:#b7791f"></div></div><div class="val">'+v.toFixed(1)+'%</div></div>'
   ).join('') + '</div>';
 }
-function auditPanel(d){
-  const a = d.audit;
-  const flagged = +(100-a.passed).toFixed(1);
-  const flawSum = +Object.values(a.flaws).reduce((s,v)=>s+v,0).toFixed(1);
-  const flaggedN = Math.round(a.checked*flagged/100);
-  return '<div class="card" id="taskAudit" style="margin-top:16px">'+
-    '<div class="panel-h"><h2>Task audit: are the benchmark tasks sound?</h2>'+EXL+'</div>'+
-    '<p class="small muted" style="margin:0">Scores only mean something if the tasks are fair. Every task in the private benchmark goes through automatic quality checks, and a random sample is reviewed by a person. Flagged tasks are fixed or removed before models are scored.</p>'+
-    '<div class="mini">'+
-      '<div class="stat"><div class="k">Tasks passing the quality check</div><div class="v" style="color:#15803d">'+a.passed+'%</div><div class="h">Example data · '+(a.checked-flaggedN).toLocaleString()+' of '+a.checked.toLocaleString()+' tasks</div></div>'+
-      '<div class="stat"><div class="k">Tasks flagged with a flaw</div><div class="v" style="color:#d97706">'+flagged+'%</div><div class="h">Example data · '+flaggedN.toLocaleString()+' tasks fixed or removed</div></div>'+
-      '<div class="stat"><div class="k">Human spot-check</div><div class="v">'+a.human+' <span class="small muted">of '+a.checked.toLocaleString()+'</span></div><div class="h">Example data · tasks reviewed by a human</div></div>'+
-    '</div>'+
-    '<div class="cards2"><div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Flagged tasks by flaw type</div>'+flawBars(a.flaws)+
-      '<div class="foot-note">Example data. Share of all '+a.checked.toLocaleString()+' benchmark tasks. Each flagged task is counted once, under its main flaw, so the four categories add up to the '+flawSum+'% flagged. Scale capped at 6%.</div></div>'+
-    '<div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">What each flaw means</div><ul class="clean small muted">'+
-      '<li><b>Checks too strict:</b> a correct answer is marked wrong (e.g. tolerance tighter than the task needs).</li>'+
-      '<li><b>Task vague or ambiguous:</b> the instructions allow more than one reasonable reading.</li>'+
-      '<li><b>Checks too weak:</b> a wrong or incomplete answer can still pass.</li>'+
-      '<li><b>Wrong reference answer:</b> the expected answer or record is itself incorrect.</li></ul>'+
-      '<div class="note">Why this matters: public benchmarks have turned out to contain many broken tasks, which moves scores without any change in model skill. This audit shows how much of this company\'s private benchmark was affected.</div></div></div>'+
-  '</div>';
-}
 const GRADER_LABEL = {auto:'Automatic check', rules:'Rule checklist', judge:'AI judge'};
-function graderPanel(d){
-  const g = d.grader;
-  const usesJudge = g.kinds.some(k=>k[2]==='judge');
-  const hackRows = MODELS.map((m,i)=>[m, g.counted[i], g.excl[i], +(g.counted[i]-g.excl[i]).toFixed(1)]);
-  return '<div class="card" id="graderReport" style="margin-top:16px">'+
-    '<div class="panel-h"><h2>Grader and reward-hacking report</h2>'+EXL+'</div>'+
-    '<p class="small muted" style="margin:0 0 12px">How each kind of task is scored, how well the grader agrees with human reviewers, and how often a strong model passes the grader without actually doing the task.</p>'+
-    '<div class="tblwrap"><table><tr><th>Task kind</th><th>Grader</th><th>Type</th></tr>'+
-      g.kinds.map(k=>'<tr><td>'+esc(k[0])+'</td><td>'+esc(k[1])+'</td><td><span class="tag'+(k[2]==='judge'?' warn':'')+'">'+GRADER_LABEL[k[2]]+'</span></td></tr>').join('')+'</table></div>'+
-    '<div class="mini g4m" style="grid-template-columns:repeat(4,1fr)">'+
-      '<div class="stat"><div class="k">Grader agreement with humans</div><div class="v">'+g.agree+'%</div><div class="h">Example data · Cohen\'s kappa '+g.kappa.toFixed(2)+' · '+g.humanN+' tasks double-checked by people</div></div>'+
-      (usesJudge ? '<div class="stat"><div class="k">AI-judge variance</div><div class="v">± '+g.judge.sd.toFixed(1)+' pts</div><div class="h">Example data · std. dev. across '+g.judge.runs+' repeated gradings of the same answers; largest swing '+g.judge.swing.toFixed(1)+' pts</div></div>'
-                 : '<div class="stat"><div class="k">AI-judge variance</div><div class="v" style="font-size:18px">Not used</div><div class="h">Example data · all task kinds use automatic or rule checks</div></div>')+
-      '<div class="stat"><div class="k">Reward-hack rate (best model)</div><div class="v" style="color:#d97706">'+g.hack.toFixed(1)+'%</div><div class="h">Example data · share of the best model\'s passes where it passed the grader without doing the task</div></div>'+
-      '<div class="stat"><div class="k">Best model, excluding hacked passes</div><div class="v">'+g.excl[0].toFixed(1)+'%</div><div class="h">Example data · '+g.counted[0].toFixed(1)+'% when hacked passes are counted</div></div>'+
-    '</div>'+
-    '<div class="cards2"><div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Scores counting vs excluding hacked passes</div>'+
-      '<div class="tblwrap"><table class="hacktbl"><tr><th>Model</th><th class="num">Counted</th><th class="num">Excluding hacks</th><th class="num">Difference</th></tr>'+
-      hackRows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1].toFixed(1)+'%</td><td class="num"><b>'+r[2].toFixed(1)+'%</b></td><td class="num">−'+r[3].toFixed(1)+'</td></tr>').join('')+'</table></div>'+
-      '<div class="foot-note">Example data. Average across skills on the private benchmark. Hacked passes are found by extra checks and manual review of passes. Weaker models show smaller gaps because fewer of their passes are hacks.</div></div>'+
-    '<div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Hacks looked for, by task kind</div><ul class="clean small muted">'+
-      g.kinds.map((k,i)=>'<li><b>'+esc(k[0])+':</b> '+esc(g.hackBy[i])+'.</li>').join('')+'</ul>'+
-      '<div class="note">'+esc(d.name)+' · '+esc(d.domain)+'. Checks are specific to this company\'s tasks; graders are not shared or mixed across companies.</div></div></div>'+
-  '</div>';
-}
-function statsPanel(d){
-  const s = d.stats;
-  const labels = ['Company slice − public tasks (private benchmark)','Company slice − base model (private benchmark)','Public tasks − base model (private benchmark)'];
-  const rows = s.paired.map((p,i)=>[labels[i], p[0], p[1]]);
-  rows.push(['Company slice − public tasks (public benchmarks)', s.pubPaired[0], s.pubPaired[1]]);
-  return '<div class="card" id="strongStats" style="margin-top:16px">'+
-    '<div class="panel-h"><h2>Stronger statistics: paired differences and evaluation setup</h2>'+EXL+'</div>'+
-    '<div class="cards2"><div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">Paired difference on the same tasks</div>'+
-      '<div class="tblwrap"><table><tr><th>Comparison</th><th class="num">Difference</th><th class="num">95% CI</th></tr>'+
-      rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num pos">+'+r[1].toFixed(1)+' pts</td><td class="num">± '+r[2].toFixed(1)+'</td></tr>').join('')+'</table></div>'+
-      '<div class="foot-note">Example data. Each setup is scored on the same held-out tasks, and the difference is taken task by task. Paired intervals are narrower than comparing two separate scores, because task difficulty cancels out.</div></div>'+
-    '<div><div style="font-weight:600;font-size:13.5px;margin-bottom:6px">What the intervals account for</div><ul class="clean small muted">'+
-      '<li><b>Clustered errors:</b> tasks built from the same source record or case tend to be right or wrong together. Intervals are clustered by source task, so they are not too narrow.</li>'+
-      '<li><b>Random seeds:</b> each setup was trained '+s.seeds+' times with different random seeds. Seed-to-seed spread on the private benchmark was ± '+s.spread.toFixed(1)+' pts; the intervals include it.</li>'+
-      '<li><b>Setup matters:</b> changing the harness, prompt format or decoding can shift scores by several points, so all three setups use the same setup, stated below.</li></ul></div></div>'+
-    '<div style="font-weight:600;font-size:13.5px;margin:14px 0 8px">Evaluation setup (same for all three training setups)</div>'+
-    '<div class="setup">'+
-      '<div class="s"><div class="k">Harness</div><div class="v">Valcedia eval harness v0 (example), fixed prompt per task kind</div></div>'+
-      '<div class="s"><div class="k">Decoding</div><div class="v">Greedy for pass@1 scores; temperature 0.7 sampling for pass@k</div></div>'+
-      '<div class="s"><div class="k">Attempts</div><div class="v">1 attempt per task for headline scores; 16 sampled attempts for pass@k</div></div>'+
-      '<div class="s"><div class="k">Runs and scoring</div><div class="v">'+s.seeds+' seeds per setup · scored on '+d.bench.n.toLocaleString()+' held-out tasks · graders from the report on step 4</div></div>'+
-    '</div>'+
-    '<div class="foot-note">Example data. Setup details are placeholders for the demo.</div>'+
-  '</div>';
-}
-function passkPanel(d){
-  const p = d.passk;
-  const gap1 = (p.slice[0]-p.pub[0]).toFixed(1), gap16 = (p.slice[4]-p.pub[4]).toFixed(1);
-  return '<div class="card" id="passkPanel" style="margin-top:16px">'+
-    '<div class="panel-h"><h2>pass@k: did training widen what the model can do?</h2>'+EXL+'</div>'+
-    '<div class="cards2"><div>'+passkChart(d)+
-      '<div class="legend"><span><i style="background:#94a3b8"></i>Base model (no training)</span><span><i style="background:#0f9d8a"></i>Trained on public tasks</span><span><i style="background:#3b4bd8"></i>Trained on this company\'s slice</span></div>'+
-      '<div class="note">pass@k shows whether training widened what the model can do or only made it more consistent on the first try.</div></div>'+
-    '<div><div class="tblwrap"><table><tr><th>Setup</th>'+KS.map(k=>'<th class="num">pass@'+k+'</th>').join('')+'</tr>'+
-      [p.base,p.pub,p.slice].map((s,i)=>'<tr><td>'+SETUP_NAMES[i]+'</td>'+s.map(v=>'<td class="num">'+v.toFixed(1)+'%</td>').join('')+'</tr>').join('')+'</table></div>'+      '<div class="tblwrap pk-mobile"><table><tr><th>k</th><th class="num">Base</th><th class="num">Public tasks</th><th class="num">Company slice</th></tr>'+KS.map((k,j)=>'<tr><td>pass@'+k+'</td>'+[p.base,p.pub,p.slice].map(sr=>'<td class="num">'+sr[j].toFixed(1)+'%</td>').join('')+'</tr>').join('')+'</table></div>'+
-      '<ul class="clean small muted" style="margin-top:10px"><li>pass@k is the share of tasks solved at least once in k sampled attempts.</li>'+
-      '<li>In this example the company-slice model leads public-tasks training by '+gap1+' pts at pass@1 and still by '+gap16+' pts at pass@16, which points to more tasks becoming solvable, not only more consistent first tries.</li>'+
-      '<li>Example data, for '+esc(d.name)+' only.</li></ul></div></div>'+
-  '</div>';
-}
 
 /* ---------------- screens ---------------- */
 function screenCatalogue(){
   const caps = ['All', ...Array.from(new Set(ALL.flatMap(d=>d.caps)))];
   const list = ALL.filter(d => state.cap==='All' || d.caps.includes(state.cap));
-  return head('Find data by what it can teach a model', 'Browse company datasets one company at a time. Each card shows a measured utility score from Valcedia\'s checks, instead of token counts or volume alone. Filter by the capability you want to improve.') +
-  '<div class="card" style="margin-bottom:16px;padding:14px 18px"><div class="row"><b style="font-size:13px">Capability:</b><div class="chips">'+caps.map(c=>'<button class="chip'+(c===state.cap?' on':'')+'" onclick="setCap(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('')+'</div></div></div>' +
-  '<div class="grid g3">' + list.map(d =>
-    '<div class="card ds">'+
-      '<div class="between">'+tag(d)+'<span class="tag ex">Fictional</span></div>'+
-      '<div><h3>'+esc(d.name)+'</h3><div class="small muted">'+esc(d.kind)+'</div></div>'+
-      '<div class="score">'+ring(d.utility)+'<div><div style="font-weight:600">Measured utility '+d.utility+'/100</div><div class="small muted">Combines hardness for today\'s models, novelty and training signal</div></div></div>'+
-      '<dl class="kv"><dt>Will license</dt><dd>'+esc(d.license)+' of dataset</dd><dt>Licensed slice used here</dt><dd>'+d.slice+'% (random)</dd><dt>Size</dt><dd style="font-weight:500">'+esc(d.size)+'</dd><dt>Formats</dt><dd style="font-weight:500">'+esc(d.formats)+'</dd></dl>'+
-      '<div class="small muted">'+esc(d.offers)+'</div>'+
-      '<div class="chips">'+d.caps.map(c=>'<span class="tag">'+esc(c)+'</span>').join('')+'</div>'+
-      '<div class="row" style="margin-top:auto"><button class="btn primary" onclick="openDs(\''+d.id+'\')">Evaluate this dataset</button><button class="btn sm" onclick="addCompare(\''+d.id+'\')">+ Compare</button></div>'+
-    '</div>').join('') + (list.length?'':'<div class="card muted">No example datasets match this capability.</div>') + '</div>' +
-  '<div class="card" style="margin-top:16px"><div class="row"><b>How evaluation works:</b><span class="muted">You explore the whole dataset inside Valcedia\'s secure environment. Aggregate answers and scores come out; the raw data never leaves, so the seller\'s data stays protected.</span></div></div>' +
+  return head('Company datasets', 'Pick a company and evaluate its data. Each company is evaluated on its own.') +
+  '<div class="row" style="margin-bottom:20px"><span class="small muted">Show:</span><div class="chips">'+caps.map(c=>'<button class="chip'+(c===state.cap?' on':'')+'" onclick="setCap(\''+esc(c).replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('')+'</div></div>' +
+  '<div class="dslist">' + list.map(d =>
+    '<div class="ds">'+
+      '<div class="dom">'+esc(d.domain)+' · '+esc(d.kind.replace(' (fictional)',''))+'</div>'+
+      '<h3>'+esc(d.name)+'</h3>'+
+      '<p class="desc">'+esc(d.offers)+'</p>'+
+      '<div class="actions"><button class="btn primary" onclick="openDs(\''+d.id+'\')">Evaluate this dataset</button><button class="linkbtn" onclick="addCompare(\''+d.id+'\')">Add to comparison</button></div>'+
+      '<details class="mini-details" data-key="cat-'+d.id+'"'+(state.open['cat-'+d.id]?' open':'')+' ontoggle="state.open[\'cat-'+d.id+'\']=this.open"><summary>Details</summary>'+
+        '<dl class="kv"><dt>Utility score</dt><dd>'+d.utility+'/100</dd><dt>Size</dt><dd>'+esc(d.size)+'</dd><dt>Formats</dt><dd>'+esc(d.formats)+'</dd><dt>Parts</dt><dd>'+compsOf(d).map(c=>esc(c.name)).join(', ')+'</dd><dt>Can teach</dt><dd>'+d.caps.map(c=>'<span class="tag">'+esc(c)+'</span>').join('')+'</dd></dl>'+
+      '</details>'+
+    '</div>').join('') + (list.length?'':'<div class="muted">No example datasets match this filter.</div>') + '</div>' +
   pager();
 }
 
 function screenOverview(){
   const d = byId(state.ds);
-  const q = d.quality;
-  return head(esc(d.name), 'Aggregate view of the whole dataset, computed on all of it. No seller-picked sample, and no raw data handed over.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
-  '<div class="row" style="margin-bottom:14px">'+tag(d)+'<span class="tag ex">Fictional company</span><span class="tag">Will license '+esc(d.license)+'</span><span class="tag">Evaluation uses a random '+d.slice+'% slice</span></div>'+
-  '<div class="stats">'+
-    '<div class="stat"><div class="k">Measured utility</div><div class="v">'+d.utility+'<span class="small muted">/100</span></div><div class="h">Not based on volume</div></div>'+
-    '<div class="stat"><div class="k">Novelty vs public data</div><div class="v">'+d.novelty+'%</div><div class="h">Share with no close public match</div></div>'+
-    '<div class="stat"><div class="k">Overlap with public benchmarks</div><div class="v">'+d.contam+'%</div><div class="h">'+esc(d.contamNote)+'</div></div>'+
-    '<div class="stat"><div class="k">Tasks in learnable band</div><div class="v">'+d.learnable+'%</div><div class="h">Models sometimes solve, sometimes fail</div></div>'+
-  '</div>'+
-  '<div class="grid g2">'+
-    '<div class="card"><h2>Topics</h2>'+hbars(d.topics,{unit:'%'})+'</div>'+
-    '<div class="card"><h2>Difficulty for current models</h2>'+hbars(d.diff,{unit:'%', color:'#0f9d8a'})+'<div class="foot-note">Estimated by running reference models on tasks built from the slice.</div></div>'+
-    '<div class="card"><h2>Formats</h2>'+hbars(d.fmt,{unit:'%', color:'#6d7cf5'})+'</div>'+
-    '<div class="card"><h2>Time range</h2>'+hbars(d.years,{color:'#8b5cf6'})+'<div class="foot-note">Share of records by year created (%)</div></div>'+
-  '</div>'+
-  '<div class="grid g2" style="margin-top:16px">'+
-    '<div class="card"><h2>Data quality</h2>'+hbars(q,{unit:'%', color:'#d97706', max:10})+'<div class="foot-note">Share of records flagged. Scale capped at 10%.</div></div>'+
-    '<div class="card"><h2>Contamination and novelty</h2>'+
-      '<div style="margin-bottom:12px"><div class="between small"><span>Overlap with public benchmarks</span><b>'+d.contam+'%</b></div><div class="meter"><div style="width:'+Math.min(100,d.contam*8)+'%;background:#dc2626"></div></div></div>'+
-      '<div style="margin-bottom:12px"><div class="between small"><span>Novel vs public data</span><b>'+d.novelty+'%</b></div><div class="meter"><div style="width:'+d.novelty+'%;background:#0f9d8a"></div></div></div>'+
-      '<p class="small muted" style="margin:0">Low overlap means benchmark scores on this data are less likely to be inflated by data the model has already seen. High novelty means the data covers situations public data does not.</p></div>'+
-  '</div>'+
-  '<div class="card" style="margin-top:16px"><div class="between"><h2 style="margin:0">Random previews</h2><span class="tag good">Seller-approved previews</span></div>'+
-    '<p class="small muted">Picked at random from the dataset, not chosen by the seller, and approved by the seller for viewing. Identifying details are removed.</p>'+
-    '<div class="grid '+(d.previews.length>=3?'g3':'g2')+'">'+d.previews.map((p,i)=>'<div class="preview"><div class="ph"><span>'+esc(p[0])+'</span><span class="muted">random #'+(i+1)+'</span></div><pre>'+esc(p[1])+'</pre></div>').join('')+'</div></div>'+
+  const comps = compsOf(d);
+  const best = bestScore(d);
+  const req = state.requested[d.id];
+  const prev = d.previews.slice(0,2);
+  return head(esc(d.name), '', '<div class="picker">'+dsPicker('Company:')+'</div><button class="btn'+(req?'':' primary')+'" id="reqBtn" onclick="requestAccess()">'+(req?'Access requested':'Request access')+'</button>',
+      esc(d.domain)+' · '+comps.length+' parts · '+esc(d.size)) +
+    (req?'<div class="confirm" id="reqConfirm" style="margin:-22px 0 28px">✓ Request noted for '+esc(d.name)+'. This is a demo, so nothing was sent.</div>':'') +
+  '<section class="sec"><p class="q">What\'s in this data?</p>'+
+    '<div class="comps">'+comps.map(c=>'<div class="comp"><div class="cn">'+esc(c.name)+'</div><div class="cd">'+esc(c.desc)+'</div>'+(c.size?'<div class="cs">'+esc(c.size)+'</div>':'')+'</div>').join('')+'</div>'+
+  '</section>'+
+  '<section class="sec"><div class="bigs">'+
+    '<div class="big"><p class="q" style="margin-bottom:10px">Is it new?</p><div class="v">'+d.novelty+'%</div><div class="k">Not found in public data</div><div class="h">Share of the data with no close match in public datasets.</div></div>'+
+    '<div class="big"><p class="q" style="margin-bottom:10px">Is it hard for today\'s models?</p><div class="v">'+best.toFixed(0)+'%</div><div class="k">Best model score on this company\'s private test</div><div class="h">A low score means today\'s models struggle with these tasks.</div></div>'+
+  '</div></section>'+
+  '<section class="sec"><p class="q">What does it look like?</p>'+
+    '<div class="previews'+(prev.length<2?' one':'')+'">'+prev.map(p=>'<div class="preview"><div class="ph"><span>'+esc(p[0])+'</span><span>random, seller-approved</span></div><pre>'+esc(p[1])+'</pre></div>').join('')+'</div>'+
+    '<p class="note-line">Picked at random, approved by the seller, with identifying details removed.</p>'+
+  '</section>'+
+  details('overview-'+d.id, 'Scores, topics, formats, time range, data quality', [
+    ['Summary scores', '<dl class="kv" style="max-width:520px"><dt>Utility score (hardness, novelty and training signal)</dt><dd>'+d.utility+'/100</dd><dt>Tasks models sometimes solve, sometimes fail</dt><dd>'+d.learnable+'%</dd><dt>Overlap with public benchmarks</dt><dd>'+d.contam+'%</dd></dl><p class="dtext">'+esc(d.contamNote)+'. Low overlap means scores are less likely to be inflated by data a model has already seen.</p>'],
+    ['Topics and difficulty', '<div class="dgrid"><div><p class="dsub">Topics</p>'+hbars(d.topics,{unit:'%'})+'</div><div><p class="dsub">Difficulty for current models</p>'+hbars(d.diff,{unit:'%'})+'<p class="dtext">Estimated by running reference models on tasks built from the data.</p></div></div>'],
+    ['Formats and time range', '<div class="dgrid"><div><p class="dsub">Formats</p>'+hbars(d.fmt,{unit:'%'})+'</div><div><p class="dsub">Records by year created (%)</p>'+hbars(d.years,{})+'</div></div>'],
+    ['Data quality', hbars(d.quality,{unit:'%', color:'#b7791f', max:10})+'<p class="dtext">Share of records flagged. Scale capped at 10%.</p>'],
+    d.previews.length>2 ? ['More previews', '<div class="previews">'+d.previews.slice(2).map(p=>'<div class="preview"><div class="ph"><span>'+esc(p[0])+'</span><span>random, seller-approved</span></div><pre>'+esc(p[1])+'</pre></div>').join('')+'</div>'] : null
+  ]) +
   pager();
 }
 
+/* ----- ask ----- */
+function pickedParts(d){ return state.parts[d.id] || compsOf(d).map(c=>c.id); }
+function scopeLabel(d, scope){
+  const all = compsOf(d);
+  if(!scope || scope.length===all.length) return 'Whole dataset';
+  return scope.map(c=>compName(d,c)).join(', ');
+}
+function togglePart(cid){
+  const d = byId(state.ds);
+  let p = [...pickedParts(d)];
+  if(p.includes(cid)){ if(p.length===1){ toast('Keep at least one part selected.'); return; } p = p.filter(x=>x!==cid); }
+  else p.push(cid);
+  state.parts[d.id] = compsOf(d).map(c=>c.id).filter(x=>p.includes(x));
+  render();
+}
+function selectAllParts(){ const d=byId(state.ds); state.parts[d.id] = compsOf(d).map(c=>c.id); render(); }
+function visibleQuestions(d){
+  const p = pickedParts(d);
+  return questionsOf(d).filter(q => !q.comp || p.includes(q.comp));
+}
+const STOP = new Set(['what','which','share','many','much','does','with','from','that','this','have','were','they','their','there','about','most','usually','come','after','before','into','over','than','when','each','some','more','data','dataset','records','record','files','file','company','often','long','take','include','includes','across','would','could','please','give','show','tell']);
+function resolveAnswer(d, text, scope){
+  const qs = questionsOf(d);
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  const t = norm(text);
+  const inScope = q => !q.comp || scope.includes(q.comp);
+  let m = qs.find(q=>norm(q.q)===t && inScope(q));
+  let outside = null;
+  if(!m){
+    const words = [...new Set(t.split(' ').filter(w=>w.length>3 && !STOP.has(w)))];
+    const score = q => { const qw = [...new Set(norm(q.q).split(' '))]; return words.filter(w=>qw.includes(w) || qw.some(x=>x.length>4 && w.length>4 && (x.startsWith(w.slice(0,5))||w.startsWith(x.slice(0,5))))).length; };
+    let best = 0;
+    qs.filter(inScope).forEach(q=>{ const sc=score(q); if(sc>best){ best=sc; m=q; } });
+    if(best < 2) m = null;
+    if(!m){
+      let bo = 0;
+      qs.filter(q=>!inScope(q)).forEach(q=>{ const sc=score(q); if(sc>bo){ bo=sc; outside=q; } });
+      if(bo < 2) outside = null;
+    }
+  }
+  if(outside){
+    return {q:text, a:'Not answered: this question is about '+compName(d,outside.comp)+', which is not selected. Select that part to get an answer.', chart:null, comp:null, scope:[...scope], note:'', unanswered:true};
+  }
+  if(m) return {q:text, a:m.a, chart:m.chart, comp:m.comp, scope:[...scope], note:''};
+  return {q:text, a:'No prepared answer in this demo. In the real platform this would be answered as totals and shares over the selected parts.', chart:null, comp:null, scope:[...scope], note:'', unanswered:true};
+}
+function addResults(d, list){ (state.results[d.id] ||= []).push(...list); }
+function askChip(i){
+  const d = byId(state.ds);
+  const q = visibleQuestions(d)[i]; if(!q) return;
+  addResults(d, [{q:q.q, a:q.a, chart:q.chart, comp:q.comp, scope:[...pickedParts(d)], note:''}]);
+  logAudit('Asked the dataset', d.name+': '+q.q); render();
+}
+function askFree(){
+  const d = byId(state.ds);
+  const inp = document.getElementById('askInput');
+  const v = (inp.value||'').trim(); if(!v) return;
+  addResults(d, [resolveAnswer(d, v, pickedParts(d))]);
+  logAudit('Asked the dataset', d.name+': '+v); render();
+}
+function parseQuestionsFile(name, text){
+  const ext = (name.split('.').pop()||'').toLowerCase();
+  let out = [];
+  if(ext==='json'){
+    const j = JSON.parse(text);
+    const arr = Array.isArray(j) ? j : (Array.isArray(j.questions) ? j.questions : []);
+    out = arr.map(x => typeof x==='string' ? x : (x && (x.question || x.q || x.text)) || '').filter(Boolean);
+  } else if(ext==='csv'){
+    const rows = [];
+    let row = [], cell = '', inQ = false;
+    for(let i=0;i<text.length;i++){
+      const c = text[i];
+      if(inQ){ if(c==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else inQ=false; } else cell += c; }
+      else if(c==='"') inQ = true;
+      else if(c===','){ row.push(cell); cell=''; }
+      else if(c==='\n' || c==='\r'){ if(c==='\r' && text[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=''; }
+      else cell += c;
+    }
+    if(cell || row.length){ row.push(cell); rows.push(row); }
+    let cells = rows.map(r=>r.map(x=>x.trim()));
+    if(cells.length && /^(questions?|q)$/i.test(cells[0][0]||'')) cells = cells.slice(1);
+    else if(cells.length && cells[0].length>1 && /question/i.test(cells[0].join(' '))) { const k = cells[0].findIndex(x=>/question/i.test(x)); cells = cells.slice(1).map(r=>[r[k]||'']); }
+    out = cells.map(r=>r[0]).filter(Boolean);
+  } else {
+    out = text.split(/\r?\n/).map(s=>s.replace(/^\s*(\d+[.)]|[-*])\s*/,'').trim()).filter(Boolean);
+  }
+  return out.slice(0,50);
+}
+function uploadQuestions(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const d = byId(state.ds);
+  const scope = [...pickedParts(d)];
+  if(!/\.(txt|csv|json)$/i.test(f.name)){ toast('Please upload a .txt, .csv or .json file.'); input.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    let qs = [];
+    try { qs = parseQuestionsFile(f.name, String(reader.result||'')); } catch(e){ toast('Could not read '+f.name+'. Check the file format.'); return; }
+    if(!qs.length){ toast('No questions found in '+f.name+'.'); return; }
+    addResults(d, qs.map(q=>resolveAnswer(d, q, scope)));
+    logAudit('Uploaded questions', d.name+': '+qs.length+' from '+f.name);
+    render();
+    toast(qs.length+' question'+(qs.length>1?'s':'')+' answered from '+f.name+'.');
+  };
+  reader.readAsText(f);
+}
+function csvCell(s){ s = String(s==null?'':s); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function downloadAnswers(){
+  const d = byId(state.ds);
+  const res = state.results[d.id] || [];
+  if(!res.length){ toast('Ask a question first.'); return; }
+  const lines = [['#','question','answered_from','parts_selected','summary_answer','note','example_data'].join(',')];
+  res.forEach((r,i)=>lines.push([i+1, r.q, r.unanswered?'':(r.comp?compName(d,r.comp):scopeLabel(d,r.scope)), scopeLabel(d,r.scope), r.a, r.note||'', 'yes'].map(csvCell).join(',')));
+  const blob = new Blob([lines.join('\n')+'\n'], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'valcedia-answers-'+d.id+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+function clearAnswers(){ const d=byId(state.ds); state.results[d.id]=[]; render(); }
 function screenAsk(){
   const d = byId(state.ds);
-  const ans = state.answers[d.id];
-  return head('Ask the dataset', 'Ask questions in plain English about <b>'+esc(d.name)+'</b>. Answers are computed on the full dataset and returned only as totals, shares or charts.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
-  '<div class="grid" style="grid-template-columns:340px 1fr">'+
-    '<div class="card"><h2>Suggested questions</h2><div class="grid" style="gap:8px">'+d.questions.map((q,i)=>'<button class="qbtn'+(ans&&ans.i===i?' on':'')+'" onclick="askQ('+i+')">'+esc(q.q)+'</button>').join('')+'</div>'+
-      '<div class="locknote"><span>🔒</span><span>Raw rows are never returned. Queries are logged and rate-limited so nobody can rebuild the dataset one question at a time.</span></div></div>'+
-    '<div class="card"><div class="ask-box"><input id="askInput" placeholder="e.g. What share of records ...?" value="'+(ans?esc(ans.q):'')+'" onkeydown="if(event.key===\'Enter\')askFree()"><button class="btn primary" onclick="askFree()">Ask</button></div>'+
-      '<div style="margin-top:16px">'+(ans ? answerHtml(d, ans) : '<div class="muted" style="padding:30px 0;text-align:center">Pick a suggested question or type your own to see an aggregate answer.</div>')+'</div></div>'+
+  const comps = compsOf(d);
+  const picked = pickedParts(d);
+  const res = state.results[d.id] || [];
+  const vis = visibleQuestions(d);
+  return head('Ask the dataset', 'Answers are totals, shares or charts. Individual records are never shown.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
+  '<section class="sec" style="margin-bottom:0"><p class="q">What can I learn about a specific part of this data?</p>'+
+  '<div class="block"><div class="between" style="margin-bottom:10px"><div class="bl" style="margin:0">1. Choose the parts to ask about</div>'+(picked.length<comps.length?'<button class="linkbtn" onclick="selectAllParts()">Select all parts</button>':'')+'</div>'+
+    '<div class="compick">'+comps.map(c=>{const on=picked.includes(c.id);return '<button class="cp'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="togglePart(\''+c.id+'\')"><span class="box">'+(on?'✓':'')+'</span><span><span class="cn">'+esc(c.name)+'</span><br><span class="cd">'+esc(c.desc)+(c.size?'<br>'+esc(c.size):'')+'</span></span></button>';}).join('')+'</div></div>'+
+  '<div class="block"><div class="bl">2. Ask a question <span>or upload a list of questions</span></div>'+
+    '<div class="ask-box"><input id="askInput" aria-label="Your question" placeholder="Ask about '+esc(scopeLabel(d,picked).toLowerCase()==='whole dataset'?'the whole dataset':scopeLabel(d,picked))+'…" onkeydown="if(event.key===\'Enter\')askFree()"><button class="btn primary" onclick="askFree()">Ask</button></div>'+
+    '<div class="upload"><label class="btn sm" for="qfile" style="display:inline-block">Upload questions (.txt, .csv, .json)</label><input type="file" id="qfile" accept=".txt,.csv,.json,text/plain,text/csv,application/json" style="display:none" onchange="uploadQuestions(this)"><span>One question per line, or one per row in the first column.</span></div>'+
+    (vis.length?'<div class="chips" style="margin-top:14px">'+vis.map((q,i)=>'<button class="chip" onclick="askChip('+i+')">'+esc(q.q)+'</button>').join('')+'</div>':'')+
   '</div>'+
-  '<div class="card" style="margin-top:16px"><h2>Your queries in this session</h2>'+(state.asked[d.id] && state.asked[d.id].length ? '<div class="tblwrap"><table><tr><th>#</th><th>Question</th><th>Returned</th></tr>'+state.asked[d.id].map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(q)+'</td><td><span class="tag good">Aggregate only</span></td></tr>').join('')+'</table>' : '<div class="muted small">No questions asked yet.</div>')+'</div>'+
+  '<div class="block"><div class="between" style="margin-bottom:6px"><div class="bl" style="margin:0">3. Summary answers</div>'+(res.length?'<div class="row"><button class="btn sm" id="dlBtn" onclick="downloadAnswers()">Download answers (CSV)</button><button class="linkbtn" onclick="clearAnswers()">Clear</button></div>':'')+'</div>'+
+    (res.length ? '<div class="answers">'+res.map(r=>'<div class="ans"><div class="aq">'+esc(r.q)+'</div><div class="src">'+(r.unanswered?'Selected parts: ':'Answered from: ')+esc(r.comp?compName(d,r.comp):scopeLabel(d,r.scope))+'</div><div class="aa">'+esc(r.a)+'</div>'+(r.chart?'<div>'+hbars(r.chart.data,{unit:r.chart.unit})+'</div>':'')+'</div>').join('')+'</div>'
+      : '<div class="empty">No questions yet. Pick a part, then type a question, pick a suggestion or upload a file.</div>')+
+  '</div></section>'+
+  details('ask-'+d.id, 'How questions are handled', [
+    ['Privacy and limits', '<p class="dtext" style="margin-top:0">Answers are computed inside Valcedia\'s secure environment. Raw rows are never returned. Questions are logged and rate-limited so nobody can rebuild the dataset one question at a time. Every question is added to the audit trail the seller can see.</p>'],
+    ['Uploaded files', '<p class="dtext" style="margin-top:0">Question files are read in your browser only. Up to 50 questions per file. In this demo, uploaded questions are matched to prepared example answers.</p>']
+  ]) +
   pager();
-}
-function answerHtml(d, ans){
-  let chart = '';
-  if(ans.chart){ chart = '<div style="margin-top:12px">'+hbars(ans.chart.data,{unit:ans.chart.unit, color:'#3b4bd8'})+'</div>'; }
-  return '<div class="answer"><div class="small muted">Question</div><div style="font-weight:600;margin-bottom:8px">'+esc(ans.q)+'</div><div class="small muted">Aggregate answer · computed on 100% of the dataset</div><div style="font-size:15px">'+esc(ans.a)+'</div>'+chart+
-    '<div class="locknote"><span>🔒</span><span>No individual records were returned. This query was added to the audit trail.</span></div></div>';
 }
 
 function screenBenchmark(){
   const d = byId(state.ds);
-  const bench = Math.round(d.slice*0.4), train = d.slice - bench;
-  const overall = MODELS.map((m,i)=>{ const vals=d.bench.skills.map(s=>s[1+i]); return [m, +(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)]; });
-  const weakest = [...d.bench.skills].sort((a,b)=>a[1]-b[1]).slice(0,2);
-  return head('Private benchmark from the licensed slice', 'Part of the random '+d.slice+'% slice from <b>'+esc(d.name)+'</b> becomes a private benchmark. Current models are run on it (inference only, so it is cheap). If strong models score badly, the tasks are hard. If they fail on skills public benchmarks do not test, the tasks are new.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
-  '<div class="grid g2">'+
-    '<div class="card"><h2>How the licensed slice is split</h2>'+
-      '<div class="splitbar"><div style="width:'+(100-d.slice)+'%;background:#cbd5e1;color:#334155">Rest of dataset · not licensed yet ('+(100-d.slice)+'%)</div><div style="width:'+bench+'%;background:#3b4bd8" title="Private benchmark ('+bench+'%)">'+bench+'%</div><div style="width:'+train+'%;background:#0f9d8a" title="Training part ('+train+'%)">'+train+'%</div></div>'+
-      '<div class="legend"><span><i style="background:#cbd5e1"></i>Not licensed yet ('+(100-d.slice)+'%)</span><span><i style="background:#3b4bd8"></i>Private benchmark ('+bench+'%)</span><span><i style="background:#0f9d8a"></i>Training part ('+train+'%)</span></div>'+
-      '<ul class="clean small muted"><li>The slice is a <b>random '+d.slice+'%</b> of the company\'s dataset, so it represents the whole lot better than a seller-picked sample.</li><li>The private benchmark part is kept out of all training.</li><li>Benchmark size: <b>'+d.bench.n.toLocaleString()+' tasks</b> built from this part.</li></ul></div>'+
-    '<div class="card"><h2>Slice composition</h2>'+donut([{label:'Not licensed yet',value:100-d.slice,color:'#cbd5e1'},{label:'Training part of slice',value:train,color:'#0f9d8a'},{label:'Private benchmark',value:bench,color:'#3b4bd8'}])+'</div>'+
-  '</div>'+
-  '<div class="grid g2" style="margin-top:16px">'+
-    '<div class="card"><h2>Model scores on the private benchmark</h2>'+hbars(Object.fromEntries(overall),{unit:'%', max:100})+
-      '<div class="legend"><span><i style="background:#3b4bd8"></i>Average success rate across skills (%)</span></div>'+
-      '<div class="foot-note">Example data. 95% intervals, clustered by source task, are about ±2 to ±3 pts. See the stronger-statistics panel on the Training proof screen.</div>'+
-      '<div class="foot-note">Even the best model scores '+Math.max(...overall.map(o=>o[1]))+'%, so the tasks are hard for today\'s models.</div></div>'+
-    '<div class="card"><h2>Where models fail, by skill</h2>'+skillChart(d)+'</div>'+
-  '</div>'+
-  '<div class="card" style="margin-top:16px"><h2>What this tells a buyer</h2><div class="grid g3">'+
-    '<div><span class="tag warn">Hard</span><p class="small">Frontier models solve fewer than half the tasks on this private benchmark.</p></div>'+
-    '<div><span class="tag warn">New</span><p class="small">The weakest skills, such as “'+esc(weakest[0][0].toLowerCase())+'”, are not directly covered by common public benchmarks.</p></div>'+
-    '<div><span class="tag good">Cheap to check</span><p class="small">This step needs only inference, no training, so it gives an early signal before any training spend.</p></div>'+
-  '</div></div>'+
-  '<div class="row" style="margin-top:16px"><span class="small muted">Trust checks:</span><a class="jump" href="#taskAudit" onclick="jumpTo(\'taskAudit\');return false">Task audit ↓</a><a class="jump" href="#graderReport" onclick="jumpTo(\'graderReport\');return false">Grader and reward-hacking report ↓</a></div>'+
-  auditPanel(d)+
-  graderPanel(d)+
+  const scores = modelScores(d);
+  const best = Math.max(...scores.map(s=>s[1]));
+  const bestName = scores.find(s=>s[1]===best)[0];
+  const benchPct = Math.round(d.slice*0.4), trainPct = d.slice - benchPct;
+  const a = d.audit, g = d.grader;
+  const flagged = +(100-a.passed).toFixed(1);
+  const usesJudge = g.kinds.some(k=>k[2]==='judge');
+  return head('Private benchmark', '', '<div class="picker">'+dsPicker('Company:')+'</div>', esc(d.name)+' · tasks built from this company\'s data and kept private') +
+  '<section class="sec" style="margin-bottom:0"><p class="q">How do today\'s models do on this company\'s private tasks?</p>'+
+    '<p class="lead">The best model scores <b>'+best.toFixed(0)+'%</b> on this company\'s private test, so the tasks are hard.</p>'+
+    '<div class="chartbox" style="margin-top:18px">'+hbars(Object.fromEntries(scores),{unit:'%', max:100, cls:'scorebars', best:bestName})+'<div class="foot-note">Average share of tasks solved. Example data.</div></div>'+
+    '<p class="q" style="margin-top:34px">Can I trust how they\'re scored?</p>'+
+    '<div class="trust" style="border-top:none;padding-top:0;margin-top:0"><span class="tick">✓</span><span>'+a.passed+'% of tasks passed the audit, and the grader agrees with human checks '+g.agree+'% of the time.</span></div>'+
+  '</section>'+
+  '<div style="height:34px"></div>'+
+  details('bench-'+d.id, 'Task audit, grader report, skill breakdown, how the test is built', [
+    ['Task audit', '<dl class="kv" style="max-width:520px"><dt>Tasks checked</dt><dd>'+a.checked.toLocaleString()+'</dd><dt>Passed the quality check</dt><dd>'+a.passed+'%</dd><dt>Flagged, then fixed or removed</dt><dd>'+flagged+'%</dd><dt>Reviewed by a person</dt><dd>'+a.human+' tasks</dd></dl>'+
+      '<div class="dgrid" style="margin-top:14px"><div><p class="dsub">Flagged tasks by flaw type</p>'+flawBars(a.flaws)+'</div><div><p class="dsub">What each flaw means</p><ul class="clean small muted"><li><b>Checks too strict:</b> a correct answer is marked wrong.</li><li><b>Task vague or ambiguous:</b> more than one reasonable reading.</li><li><b>Checks too weak:</b> a wrong answer can still pass.</li><li><b>Wrong reference answer:</b> the expected answer is itself incorrect.</li></ul></div></div>'],
+    ['Grader and reward-hacking report', '<div class="tblwrap"><table><tr><th>Task kind</th><th>How it is scored</th><th>Type</th></tr>'+g.kinds.map(k=>'<tr><td>'+esc(k[0])+'</td><td>'+esc(k[1])+'</td><td>'+GRADER_LABEL[k[2]]+'</td></tr>').join('')+'</table></div>'+
+      '<dl class="kv" style="max-width:560px;margin-top:14px"><dt>Grader agreement with humans</dt><dd>'+g.agree+'% (kappa '+g.kappa.toFixed(2)+', '+g.humanN+' tasks)</dd>'+
+      '<dt>AI-judge variation</dt><dd>'+(usesJudge?'± '+g.judge.sd.toFixed(1)+' pts over '+g.judge.runs+' regradings':'Not used')+'</dd>'+
+      '<dt>Best model passes that gamed the grader</dt><dd>'+g.hack.toFixed(1)+'%</dd><dt>Best model, excluding gamed passes</dt><dd>'+g.excl[0].toFixed(1)+'%</dd></dl>'+
+      '<div class="tblwrap" style="margin-top:12px"><table><tr><th>Model</th><th class="num">Counted</th><th class="num">Excluding gamed passes</th></tr>'+MODELS.map((m,i)=>'<tr><td>'+esc(m)+'</td><td class="num">'+g.counted[i].toFixed(1)+'%</td><td class="num">'+g.excl[i].toFixed(1)+'%</td></tr>').join('')+'</table></div>'+
+      '<p class="dsub" style="margin-top:14px">Shortcuts looked for</p><ul class="clean small muted">'+g.kinds.map((k,i)=>'<li><b>'+esc(k[0])+':</b> '+esc(g.hackBy[i])+'.</li>').join('')+'</ul>'],
+    ['Where models fail, by skill', skillChart(d)],
+    ['How the test is built', '<div class="split"><div style="width:'+benchPct+'%;background:#1f4f46"></div><div style="width:'+trainPct+'%;background:#9db5ad"></div></div>'+
+      '<div class="legend"><span><i style="background:#1f4f46"></i>Private benchmark ('+benchPct+'% of the dataset)</span><span><i style="background:#9db5ad"></i>Training part ('+trainPct+'% of the dataset)</span></div>'+
+      '<p class="dtext">Evaluation uses a random '+d.slice+'% sample of the company\'s dataset, so it represents the whole dataset better than a hand-picked sample. '+benchPct+'% becomes this private benchmark ('+d.bench.n.toLocaleString()+' tasks) and is kept out of all training. The other '+trainPct+'% is used for the training test on the next screen. Models are only run on the benchmark, never trained on it.</p>']
+  ]) +
   pager();
 }
 
 function screenTraining(){
   const d = byId(state.ds);
-  const names = ['Base model|(no training)','Trained on|public tasks','Trained on|this company\'s slice'];
+  const names = ['Base model|(no training)','Trained on|public tasks','Trained on|this company\'s data'];
   const series = [
-    {name:'Private benchmark (this company)', color:'#3b4bd8', values:d.train.priv, ci:d.train.ci},
-    {name:'Public benchmarks (average)', color:'#0f9d8a', values:d.train.pub, ci:d.train.ci.map(c=>+(c-0.6).toFixed(1))}
+    {name:'This company\'s private benchmark', color:'#1f4f46', values:d.train.priv, ci:d.train.ci},
+    {name:'Public benchmarks (average)', color:'#9db5ad', values:d.train.pub, ci:d.train.ci.map(c=>+(c-0.6).toFixed(1))}
   ];
-  const gainPriv = (d.train.priv[2]-d.train.priv[1]).toFixed(1), gainPub=(d.train.pub[2]-d.train.pub[1]).toFixed(1);
-  return head('Training proof', 'Same base model and same training compute in all three setups. Only the training data changes. Scored on <b>'+esc(d.name)+'</b>\'s held-out private benchmark and on public benchmarks. Error bars show 95% confidence intervals.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
-  '<div class="stats" style="grid-template-columns:repeat(3,1fr)">'+
-    '<div class="stat"><div class="k">Gain on private benchmark vs public-tasks training</div><div class="v" style="color:#3b4bd8">+'+gainPriv+' pts</div><div class="h">Model learned this company\'s specific work</div></div>'+
-    '<div class="stat"><div class="k">Gain on public benchmarks vs public-tasks training</div><div class="v" style="color:#0f9d8a">+'+gainPub+' pts</div><div class="h">Stronger claim: learning carries over</div></div>'+
-    '<div class="stat"><div class="k">Compute per setup</div><div class="v">Same</div><div class="h">Matched budget and base model</div></div>'+
-  '</div>'+
-  '<div class="grid" style="grid-template-columns:1.25fr 1fr">'+
-    '<div class="card"><h2>Scores by training setup</h2>'+groupedBars(names, series)+
-      '<div class="legend">'+series.map(s=>'<span><i style="background:'+s.color+'"></i>'+s.name+'</span>').join('')+'<span>│ error bar: 95% CI</span></div></div>'+
-    '<div class="card"><h2>Learning curve on this company\'s slice</h2>'+lineChart(d.curve,{ymin:0,ymax:60})+'<div class="foot-note">Private benchmark success rate (%) over training steps, model trained on this company\'s slice.</div></div>'+
-  '</div>'+
-  '<div class="grid g2" style="margin-top:16px">'+
-    '<div class="card"><h2>Task difficulty: are tasks in the learnable middle?</h2>'+difficultyChart(d.pass)+'<div class="foot-note">Share of tasks by how often reference models solve them. Tasks in the middle band give the most useful training signal.</div></div>'+
-    '<div class="card"><h2>Numbers behind the chart</h2><table><tr><th>Setup</th><th>Private benchmark</th><th>Public benchmarks</th></tr>'+
-      names.map((n,i)=>'<tr><td>'+n.replace('|',' ')+'</td><td>'+d.train.priv[i].toFixed(1)+'% ± '+d.train.ci[i].toFixed(1)+'</td><td>'+d.train.pub[i].toFixed(1)+'% ± '+(d.train.ci[i]-0.6).toFixed(1)+'</td></tr>').join('')+'</table>'+
-      '<ul class="clean small muted"><li>Improvement on the company\'s own held-out tasks is expected; the public-benchmark gain is the stronger and usually smaller claim.</li><li>Benchmark questions are kept out of training and checked for overlap.</li><li>Results are for this company only; datasets are not mixed.</li></ul></div>'+
-  '</div>'+
-  passkPanel(d)+
-  statsPanel(d)+
+  const p = d.passk, s = d.stats;
+  const labels = ['Company data − public tasks (private benchmark)','Company data − base model (private benchmark)','Public tasks − base model (private benchmark)'];
+  const rows = s.paired.map((x,i)=>[labels[i], x[0], x[1]]);
+  rows.push(['Company data − public tasks (public benchmarks)', s.pubPaired[0], s.pubPaired[1]]);
+  return head('Training proof', 'Same base model and same compute in all three setups. Only the training data changes.', '<div class="picker">'+dsPicker('Company:')+'</div>', esc(d.name)) +
+  '<section class="sec" style="margin-bottom:26px"><p class="q">Does training on this data help, and is it better than training on public tasks?</p>'+
+    '<div class="headline"><span class="v">+'+privGain(d).toFixed(1)+' pts</span><span class="t">from training on this company\'s data, compared with training on public tasks</span></div>'+
+    '<p class="note-line" style="margin-top:8px">Measured on this company\'s private benchmark. On public benchmarks the gain is +'+pubGain(d).toFixed(1)+' pts (see step 6).</p>'+
+  '</section>'+
+  '<section class="sec"><div class="chartbox">'+groupedBars(names, series)+
+    '<div class="legend">'+series.map(x=>'<span><i style="background:'+x.color+'"></i>'+x.name+'</span>').join('')+'<span>Error bar: 95% CI</span></div></div></section>'+
+  details('train-'+d.id, 'Learning curve, task difficulty, numbers, pass@k, statistics', [
+    ['Learning curve', '<div style="max-width:620px">'+lineChart(d.curve,{ymin:0,ymax:60})+'</div><p class="dtext">Private benchmark success rate over training steps, for the model trained on this company\'s data.</p>'],
+    ['Task difficulty: are tasks in the learnable middle?', '<div style="max-width:620px">'+difficultyChart(d.pass)+'</div><p class="dtext">Share of tasks by how often reference models solve them. Tasks in the middle band give the most useful training signal. '+d.learnable+'% of tasks are in the learnable middle.</p>'],
+    ['Numbers behind the chart', '<div class="tblwrap"><table><tr><th>Setup</th><th class="num">Private benchmark</th><th class="num">Public benchmarks</th></tr>'+names.map((n,i)=>'<tr><td>'+n.replace('|',' ')+'</td><td class="num">'+d.train.priv[i].toFixed(1)+'% ± '+d.train.ci[i].toFixed(1)+'</td><td class="num">'+d.train.pub[i].toFixed(1)+'% ± '+(d.train.ci[i]-0.6).toFixed(1)+'</td></tr>').join('')+'</table></div><p class="dtext">Benchmark tasks are kept out of training and checked for overlap. Results are for this company only.</p>'],
+    ['pass@k: did training widen what the model can do?', '<div class="dgrid"><div>'+passkChart(d)+'<div class="legend">'+SETUP_NAMES.map((n,i)=>'<span><i style="background:'+SETUP_COLORS[i]+'"></i>'+n+'</span>').join('')+'</div></div>'+
+      '<div class="tblwrap"><table><tr><th>Setup</th>'+KS.map(k=>'<th class="num">pass@'+k+'</th>').join('')+'</tr>'+[p.base,p.pub,p.slice].map((x,i)=>'<tr><td>'+SETUP_NAMES[i]+'</td>'+x.map(v=>'<td class="num">'+v.toFixed(1)+'%</td>').join('')+'</tr>').join('')+'</table></div></div>'+
+      '<p class="dtext">pass@k is the share of tasks solved at least once in k sampled attempts. A lead that holds at higher k means more tasks became solvable, not only more consistent first tries.</p>'],
+    ['Stronger statistics', '<div class="tblwrap"><table><tr><th>Comparison on the same tasks</th><th class="num">Difference</th><th class="num">95% CI</th></tr>'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num pos">+'+r[1].toFixed(1)+' pts</td><td class="num">± '+r[2].toFixed(1)+'</td></tr>').join('')+'</table></div>'+
+      '<p class="dtext">Differences are paired task by task. Intervals are clustered by source task and include the spread across '+s.seeds+' training runs with different random seeds (± '+s.spread.toFixed(1)+' pts). All setups use the same eval harness, prompts and decoding.</p>']
+  ]) +
   pager();
 }
 
+/* ----- public benchmarks ----- */
+const PUB_BENCHES = {
+  auto:  [['Artificial Analysis Intelligence Index','Independent evaluator'],['Public engineering reasoning benchmark','Public benchmark'],['Public tool-use benchmark','Public benchmark']],
+  code:  [['Artificial Analysis Intelligence Index','Independent evaluator'],['Public software-engineering benchmark','Public benchmark'],['Public code generation benchmark','Public benchmark']],
+  erp:   [['Artificial Analysis Intelligence Index','Independent evaluator'],['Public workflow and agent benchmark','Public benchmark'],['Public tool-use benchmark','Public benchmark']]
+};
+function publicRows(d){
+  const before = d.train.pub[1], after = d.train.pub[2];
+  const list = PUB_BENCHES[d.tag] || PUB_BENCHES.erp;
+  const rows = [[list[0][0], list[0][1], before-1.4, after-1.1],[list[1][0], list[1][1], before+2.1, after+1.8]].map(r=>r.map((x,i)=>i>=2?+x.toFixed(1):x));
+  rows.push([list[2][0], list[2][1], +(3*before-rows[0][2]-rows[1][2]).toFixed(1), +(3*after-rows[0][3]-rows[1][3]).toFixed(1)]);
+  return rows;
+}
 function screenEval(){
   const d = byId(state.ds);
-  const benches = ['Private benchmark (this company)','Public coding benchmark (example)','Public engineering benchmark (example)','Public workflow benchmark (example)'];
+  const rows = publicRows(d);
+  const benches = ['Private benchmark (this company)','Public benchmark (example)'];
   const done = state.evalState==='done';
-  return head('Run your own eval', 'Bring your own evaluation, or use a Valcedia benchmark. It runs inside the secure environment on <b>'+esc(d.name)+'</b>\'s data. Only scores and summaries come out.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
-  '<div class="grid" style="grid-template-columns:380px 1fr">'+
-    '<div class="card"><h2>1. Choose the evaluation</h2>'+
-      '<div class="opt-card'+(state.evalChoice==='valcedia'?' on':'')+'" onclick="setEvalChoice(\'valcedia\')"><b>Use a Valcedia benchmark</b><div class="small muted">Ready-made, checked benchmarks</div>'+
-        (state.evalChoice==='valcedia'?'<select class="sel" style="margin-top:8px;width:100%" onclick="event.stopPropagation()" onchange="state_setBench(this.value)">'+benches.map(b=>'<option'+(b===state.evalBench?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select>':'')+'</div>'+
-      '<div class="opt-card'+(state.evalChoice==='own'?' on':'')+'" onclick="setEvalChoice(\'own\')" style="margin-top:10px"><b>Upload my own eval</b><div class="small muted">Your scoring script or benchmark, run in the sandbox</div>'+
-        (state.evalChoice==='own'?'<div style="margin-top:8px">'+(state.evalUploaded?'<span class="tag good">my_eval_pipeline.zip · uploaded (simulated)</span>':'<button class="btn sm" onclick="event.stopPropagation();uploadEval()">Simulate upload</button>')+'</div>':'')+'</div>'+
-      '<h2 style="margin-top:18px">2. Model to evaluate</h2><select class="sel" style="width:100%"><option>Your model (bring your own checkpoint)</option>'+MODELS.map(m=>'<option>'+m+'</option>').join('')+'</select>'+
-      '<button class="btn primary" style="margin-top:16px;width:100%" '+(state.evalState==='running'||(state.evalChoice==='own'&&!state.evalUploaded)?'disabled':'')+' onclick="runEval()">'+(state.evalState==='running'?'Running…':'Run evaluation')+'</button>'+
-      (state.evalChoice==='own'&&!state.evalUploaded?'<div class="foot-note">Upload an eval first (simulated).</div>':'')+
-    '</div>'+
-    '<div class="card"><h2>3. Run and results</h2>'+
-      '<div class="progress"><div style="width:'+state.evalPct+'%"></div></div>'+
-      '<div class="log" style="margin-top:10px" id="evallog">'+(state.evalLog||'<div class="muted">No run yet.</div>')+'</div>'+
-      (done ? evalResults(d) : '')+
-      '<div class="locknote"><span>🔒</span><span>Your eval runs on the data inside the secure environment. The data is not copied out, and only scores and summaries are returned.</span></div>'+
-    '</div>'+
-  '</div>'+
+  return head('Results on public benchmarks', 'Scores on well-known public benchmarks and an independent evaluator, before and after training on this company\'s data.', '<div class="picker">'+dsPicker('Company:')+'</div>', esc(d.name)) +
+  '<section class="sec"><p class="q">Does the gain show up on benchmarks the lab already trusts?</p>'+
+    '<div class="headline" style="margin-bottom:18px"><span class="v">+'+pubGain(d).toFixed(1)+' pts</span><span class="t">average gain on public benchmarks after training on this company\'s data</span></div>'+
+    '<div class="plain"><div class="tblwrap"><table><tr><th>Benchmark</th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr>'+
+      rows.map(r=>'<tr><td>'+esc(r[0])+'<div class="small muted">'+esc(r[1])+'</div></td><td class="num">'+r[2].toFixed(1)+'</td><td class="num">'+r[3].toFixed(1)+'</td><td class="num pos">'+((r[3]-r[2])>=0?'+':'−')+Math.abs(r[3]-r[2]).toFixed(1)+'</td></tr>').join('')+
+      '<tr><td><b>Average</b></td><td class="num"><b>'+d.train.pub[1].toFixed(1)+'</b></td><td class="num"><b>'+d.train.pub[2].toFixed(1)+'</b></td><td class="num pos">+'+pubGain(d).toFixed(1)+'</td></tr>'+
+    '</table></div></div>'+
+    '<p class="note-line">Before: the same base model trained on public tasks. After: trained on this company\'s data instead. Example data.</p>'+
+  '</section>'+
+  details('eval-'+d.id, 'Optional: run your own eval', [
+    ['Run your own eval (optional)', '<p class="dtext" style="margin-top:0">If you want to check with your own scoring script, it can run inside the secure environment. Only scores come out; the data is not copied out.</p>'+
+      '<div class="row" style="margin-top:12px"><label class="btn sm" for="evalfile" style="display:inline-block">'+(state.evalUploaded?'Eval uploaded (simulated)':'Simulate upload of my eval')+'</label><input type="file" id="evalfile" style="display:none" onchange="uploadEval()">'+
+      '<select class="sel" aria-label="Model">'+['Your model (bring your own checkpoint)',...MODELS].map(m=>'<option>'+m+'</option>').join('')+'</select>'+
+      '<button class="btn primary sm" '+(state.evalState==='running'||!state.evalUploaded?'disabled':'')+' onclick="runEval()">'+(state.evalState==='running'?'Running…':'Run evaluation')+'</button></div>'+
+      (state.evalState!=='idle'||state.evalLog?'<div class="progress" style="margin-top:12px"><div style="width:'+state.evalPct+'%"></div></div><div class="log" style="margin-top:8px" id="evallog">'+(state.evalLog||'')+'</div>':'')+
+      (done?evalResults(d):'')],
+    ['About these benchmarks', '<p class="dtext" style="margin-top:0">Public benchmark names other than Artificial Analysis are placeholders for this demo. Public benchmarks may move only a little even when the data helps a lot on the company\'s own tasks, so the private benchmark in step 4 is the main proof.</p>']
+  ]) +
   pager();
 }
 function evalResults(d){
   const base = d.train.priv[0];
-  const rows = [[MODELS[0], base+17.2],[MODELS[1], base+12.6],[MODELS[2], base+5.1],[MODELS[3], base-3.4],['Your model', base+8.3]];
-  return '<div style="margin-top:14px"><div class="between"><b>Scores only</b><span class="tag ex">Example data</span></div><table><tr><th>Model</th><th>Score</th><th>95% CI</th><th>Output returned</th></tr>'+
-    rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td><b>'+r[1].toFixed(1)+'%</b></td><td>± 2.1</td><td class="muted small">Score + per-skill summary</td></tr>').join('')+'</table></div>';
+  const rows = [[MODELS[0], base+17.2],[MODELS[1], base+12.6],[MODELS[2], base+5.1],['Your model', base+8.3]];
+  return '<div style="margin-top:14px"><table><tr><th>Model</th><th class="num">Score</th><th class="num">95% CI</th></tr>'+
+    rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num"><b>'+r[1].toFixed(1)+'%</b></td><td class="num">± 2.1</td></tr>').join('')+'</table><p class="dtext">Example data. Scores only.</p></div>';
 }
 
 function screenCompare(){
   const sel = state.compare.map(byId);
-  const metrics = [['Measured utility','utility','/100'],['Novelty vs public data','novelty','%'],['Tasks in learnable band','learnable','%'],['Hard tasks','hard','%'],['Overlap with public benchmarks','contam','%']];
-  return head('Compare datasets', 'Optional side-by-side view of two or three companies. Each dataset is still evaluated on its own; nothing is mixed.', '') +
-  '<div class="card" style="margin-bottom:16px"><div class="row"><b style="font-size:13px">Datasets to compare:</b>'+ALL.map(d=>{const on=state.compare.includes(d.id);return '<button class="chip'+(on?' on':'')+'" onclick="toggleCompare(\''+d.id+'\')">'+esc(d.name)+'</button>';}).join('')+'</div><div class="foot-note">Pick two or three.</div></div>'+
-  '<div class="card"><div class="tblwrap"><table class="cmptbl"><tr><th style="width:230px">Metric</th>'+sel.map(d=>'<th>'+esc(d.name)+'<div>'+tag(d)+' <span class="tag ex">Fictional</span></div></th>').join('')+'</tr>'+
-    metrics.map(m=>'<tr><td>'+m[0]+'</td>'+sel.map(d=>'<td><div class="row"><b style="width:52px">'+d[m[1]]+m[2]+'</b><div style="flex:1;min-width:80px" class="meter"><div style="width:'+d[m[1]]+'%;background:'+(m[1]==='contam'?'#dc2626':'#3b4bd8')+'"></div></div></div></td>').join('')+'</tr>').join('')+
-    '<tr><td>Domain</td>'+sel.map(d=>'<td>'+esc(d.domain)+'</td>').join('')+'</tr>'+
-    '<tr><td>Will license</td>'+sel.map(d=>'<td>Up to '+esc(d.license.replace('Up to ',''))+' of dataset</td>').join('')+'</tr>'+
+  const metrics = [['Utility score','utility','/100'],['Tasks in the learnable middle','learnable','%'],['Overlap with public benchmarks','contam','%'],['Tasks checked in the audit','audit','']];
+  return head('Compare datasets', 'Optional side-by-side view of two or three companies. Each is still evaluated on its own.', '') +
+  '<section class="sec"><p class="q">Which company\'s data fits me best?</p>'+
+  '<div class="row" style="margin-bottom:16px"><span class="small muted">Compare:</span>'+ALL.map(d=>{const on=state.compare.includes(d.id);return '<button class="chip'+(on?' on':'')+'" onclick="toggleCompare(\''+d.id+'\')">'+esc(d.name.replace('Example Co – ',''))+'</button>';}).join('')+'</div>'+
+  '<div class="plain"><div class="tblwrap"><table class="cmptbl"><colgroup><col class="lblcol"></colgroup><tr><th></th>'+sel.map(d=>'<th>'+esc(d.name)+'<span class="dom">'+esc(d.domain)+'</span></th>').join('')+'</tr>'+
+    '<tr><td>Parts of the data</td>'+sel.map(d=>'<td>'+compsOf(d).map(c=>esc(c.name)).join('<br>')+'</td>').join('')+'</tr>'+
+    '<tr><td>Not found in public data</td>'+sel.map(d=>'<td><b>'+d.novelty+'%</b></td>').join('')+'</tr>'+
+    '<tr><td>Best model score on private test<div class="small muted">Lower means harder</div></td>'+sel.map(d=>'<td><b>'+bestScore(d).toFixed(0)+'%</b></td>').join('')+'</tr>'+
+    '<tr><td>Training gain<div class="small muted">vs training on public tasks</div></td>'+sel.map(d=>'<td><b>+'+privGain(d).toFixed(1)+' pts</b></td>').join('')+'</tr>'+
     '<tr><td>Size</td>'+sel.map(d=>'<td class="small">'+esc(d.size)+'</td>').join('')+'</tr>'+
-    '<tr><td>Gain on public benchmarks after training on slice</td>'+sel.map(d=>'<td>+'+(d.train.pub[2]-d.train.pub[1]).toFixed(1)+' pts</td>').join('')+'</tr>'+
     '<tr><td></td>'+sel.map(d=>'<td><button class="btn sm" onclick="openDs(\''+d.id+'\')">Open dataset</button></td>').join('')+'</tr>'+
   '</table></div></div>'+
-  '<div class="grid" style="grid-template-columns:repeat('+sel.length+',1fr);margin-top:16px">'+sel.map(d=>'<div class="card"><h2>'+esc(d.name)+' · topics</h2>'+hbars(d.topics,{unit:'%'})+'</div>').join('')+'</div>'+
-  pager();
-}
-
-function screenDeal(){
-  const d = byId(state.ds);
-  const excl = [['non','Non-exclusive','Use alongside other buyers. Lowest price.'],['domain','Exclusive within a domain or time window','No other buyer in your segment for a set period.'],['full','Fully exclusive','Only you can license this dataset.']];
-  const myAudit = [...audit];
-  return head('Deal room', 'Licence terms for <b>'+esc(d.name)+'</b>, and a full record of what you queried and ran.', '<div class="picker">'+dsPicker('Company:')+'</div>') +
-  '<div class="grid g2">'+
-    '<div class="card"><h2>Licence terms</h2><dl class="kv" style="grid-template-columns:auto 1fr"><dt>Seller</dt><dd>'+esc(d.name)+' <span class="tag ex">Fictional</span></dd><dt>Available to license</dt><dd>'+esc(d.license)+' of dataset</dd><dt>Evaluated slice</dt><dd>Random '+d.slice+'%</dd><dt>Permitted use</dt><dd>Model training and evaluation (placeholder)</dd><dt>Redistribution</dt><dd>Not permitted (placeholder)</dd><dt>Price</dt><dd>'+esc(d.price)+'</dd></dl>'+
-      '<h2 style="margin-top:18px">Exclusivity</h2>'+excl.map(e=>'<div class="opt-card'+(state.excl===e[0]?' on':'')+'" style="margin-bottom:8px" onclick="setExcl(\''+e[0]+'\')"><b>'+e[1]+'</b><div class="small muted">'+e[2]+'</div></div>').join('')+
-      '<button class="btn primary" style="margin-top:8px" onclick="requestAccess()">'+(state.requested?'Access requested (demo)':'Request access')+'</button>'+
-      '<div class="foot-note">Demo only: nothing is submitted or sent.</div>'+
-      (state.requested?'<div class="banner" style="margin-top:10px;background:#ecfdf5;border-color:#a7f3d0;color:#065f46"><span>✓</span><span>Request recorded in this demo for '+esc(d.name)+' ('+excl.find(e=>e[0]===state.excl)[1].toLowerCase()+'). No message was sent.</span></div>':'')+
-    '</div>'+
-    '<div class="card"><h2>Audit trail</h2><p class="small muted">Everything your team queried or ran on this dataset. Sellers can see the same log, which builds trust on both sides.</p><div class="tblwrap"><table><tr><th>Time</th><th>Action</th><th>Detail</th></tr>'+myAudit.map(a=>'<tr><td class="small">'+a.t+'</td><td>'+esc(a.a)+'</td><td class="small muted">'+esc(a.d)+'</td></tr>').join('')+'</table></div></div>'+
-  '</div>'+
+  '<div class="cmpcards">'+sel.map(d=>'<div class="cmpcard"><h3>'+esc(d.name)+'</h3><div class="small muted">'+esc(d.domain)+'</div><dl class="kv">'+
+    '<dt>Parts of the data</dt><dd>'+compsOf(d).map(c=>esc(c.name)).join('<br>')+'</dd>'+
+    '<dt>Not found in public data</dt><dd><b>'+d.novelty+'%</b></dd>'+
+    '<dt>Best model score on private test<div class="small muted">Lower means harder</div></dt><dd><b>'+bestScore(d).toFixed(0)+'%</b></dd>'+
+    '<dt>Training gain<div class="small muted">vs training on public tasks</div></dt><dd><b>+'+privGain(d).toFixed(1)+' pts</b></dd>'+
+    '<dt>Size</dt><dd class="small">'+esc(d.size)+'</dd></dl>'+
+    '<button class="btn sm" style="margin-top:12px" onclick="openDs(\''+d.id+'\')">Open dataset</button></div>').join('')+'</div>'+
+  '</section>'+
+  details('compare', 'Topics and more scores', [
+    ['More scores', '<div class="tblwrap"><table class="cmptbl"><tr><th></th>'+sel.map(d=>'<th>'+esc(d.name)+'</th>').join('')+'</tr>'+
+      metrics.map(m=>'<tr><td>'+m[0]+'</td>'+sel.map(d=>'<td>'+(m[1]==='audit'?d.audit.passed+'%':d[m[1]]+m[2])+'</td>').join('')+'</tr>').join('')+
+      '<tr><td>Gain on public benchmarks</td>'+sel.map(d=>'<td>+'+pubGain(d).toFixed(1)+' pts</td>').join('')+'</tr>'+
+      '<tr><td>Formats</td>'+sel.map(d=>'<td class="small">'+esc(d.formats)+'</td>').join('')+'</tr></table></div>'],
+    ['Topics', '<div class="dgrid" style="grid-template-columns:repeat('+Math.min(sel.length,2)+',1fr)">'+sel.map(d=>'<div><p class="dsub">'+esc(d.name)+'</p>'+hbars(d.topics,{unit:'%'})+'</div>').join('')+'</div>']
+  ]) +
   pager();
 }
 
 /* ---------------- actions ---------------- */
 function render(){
   nav();
-  const fn = {catalogue:screenCatalogue, overview:screenOverview, ask:screenAsk, benchmark:screenBenchmark, training:screenTraining, eval:screenEval, compare:screenCompare, deal:screenDeal}[state.screen];
+  const fn = {catalogue:screenCatalogue, overview:screenOverview, ask:screenAsk, benchmark:screenBenchmark, training:screenTraining, eval:screenEval, compare:screenCompare}[state.screen] || screenCatalogue;
   document.getElementById('main').innerHTML = fn();
   window.scrollTo(0,0);
 }
-function jumpTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }
-function go(s){ state.screen = s; if(location.hash.slice(1)!==s) history.replaceState(null,'','#'+s); render(); }
-function pickDs(id){ state.ds = id; render(); }
+function go(s){ if(s==='deal') s='overview'; if(!STEPS.some(x=>x.id===s)) s='catalogue'; state.screen = s; if(location.hash.slice(1)!==s) history.replaceState(null,'','#'+s); render(); }
+function pickDs(id){ state.ds = id; state.evalState='idle'; state.evalLog=null; state.evalPct=0; render(); }
 function openDs(id){ state.ds = id; logAudit('Opened dataset overview', byId(id).name); go('overview'); }
 function setCap(c){ state.cap = c; render(); }
-function askQ(i){ const d=byId(state.ds); const q=d.questions[i]; state.answers[d.id]={i, q:q.q, a:q.a, chart:q.chart}; (state.asked[d.id] ||= []).push(q.q); logAudit('Asked the dataset', d.name+': '+q.q); render(); }
-function askFree(){
-  const d=byId(state.ds); const v=(document.getElementById('askInput').value||'').trim(); if(!v) return;
-  const match = d.questions.findIndex(q=>q.q.toLowerCase()===v.toLowerCase());
-  if(match>=0){ return askQ(match); }
-  const words = v.toLowerCase().split(/\W+/).filter(w=>w.length>3);
-  let best=-1, score=0; d.questions.forEach((q,i)=>{ const s=words.filter(w=>q.q.toLowerCase().includes(w)).length; if(s>score){score=s;best=i;} });
-  if(best>=0){ const q=d.questions[best]; state.answers[d.id]={i:best, q:v, a:'Closest matching prepared answer: '+q.a, chart:q.chart}; }
-  else { state.answers[d.id]={i:-1, q:v, a:'This demo only has prepared answers for the suggested questions. In the real platform, this question would be answered as an aggregate over the full dataset.', chart:null}; }
-  (state.asked[d.id] ||= []).push(v); logAudit('Asked the dataset', d.name+': '+v); render();
-}
-function setEvalChoice(c){ state.evalChoice=c; state.evalState='idle'; state.evalPct=0; state.evalLog=null; render(); }
-function state_setBench(v){ state.evalBench=v; }
 function uploadEval(){ state.evalUploaded=true; render(); }
 function runEval(){
   if(state.evalState==='running') return;
   state.evalState='running'; state.evalPct=0; state.evalLog='';
   const d=byId(state.ds);
-  const name = state.evalChoice==='own' ? 'my_eval_pipeline.zip (buyer upload)' : state.evalBench;
-  const msgs=['Queued in secure sandbox','Loading '+name,'Checking eval for data-export attempts: none found','Running on '+d.name+' data (data stays inside)','Scoring…','Done. Returning scores only'];
+  const msgs=['Queued in secure sandbox','Loading your eval','Checking eval for data-export attempts: none found','Running on '+d.name+' data (data stays inside)','Scoring…','Done. Returning scores only'];
   render();
   let k=0;
   const timer=setInterval(()=>{
     k++; state.evalPct=Math.min(100, k*100/msgs.length);
     const log=document.getElementById('evallog'); if(log) log.innerHTML = msgs.slice(0,k).map(m=>'<div>› '+esc(m)+'</div>').join('');
     const bar=document.querySelector('.progress div'); if(bar) bar.style.width=state.evalPct+'%';
-    if(k>=msgs.length){ clearInterval(timer); state.evalState='done'; state.evalLog = msgs.map(m=>'<div>› '+esc(m)+'</div>').join(''); logAudit('Ran evaluation', d.name+': '+name); if(state.screen==='eval') render(); }
+    if(k>=msgs.length){ clearInterval(timer); state.evalState='done'; state.evalLog = msgs.map(m=>'<div>› '+esc(m)+'</div>').join(''); logAudit('Ran evaluation', d.name+': buyer eval'); if(state.screen==='eval') render(); }
   }, 450);
 }
 function toggleCompare(id){
@@ -920,12 +1053,12 @@ function toggleCompare(id){
   render();
 }
 function addCompare(id){ if(!state.compare.includes(id)){ if(state.compare.length>=3) state.compare.shift(); state.compare.push(id);} toast(byId(id).name+' added to comparison.'); }
-function setExcl(e){ state.excl=e; render(); }
-function requestAccess(){ if(!state.requested){ state.requested=true; logAudit('Requested access', byId(state.ds).name); } render(); }
+function requestAccess(){ const d=byId(state.ds); if(!state.requested[d.id]){ state.requested[d.id]=true; logAudit('Requested access', d.name); } render(); }
 
-window.addEventListener('hashchange', ()=>{ const s=location.hash.slice(1); if(STEPS.some(x=>x.id===s)){ state.screen=s; render(); } });
-const init = location.hash.slice(1); if(STEPS.some(x=>x.id===init)) state.screen = init;
+window.addEventListener('hashchange', ()=>{ const s=location.hash.slice(1); if(s==='deal'){ go('overview'); return; } if(STEPS.some(x=>x.id===s)){ state.screen=s; render(); } });
+const init = location.hash.slice(1); if(init==='deal') state.screen='overview'; else if(STEPS.some(x=>x.id===init)) state.screen = init;
 render();
+
 </script>
 </body>
 </html>
